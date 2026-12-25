@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin-react/
+Sitemap: https://muthu-maligai.vercel.app/sitemap.xml
