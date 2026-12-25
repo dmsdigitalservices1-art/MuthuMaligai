@@ -403,6 +403,7 @@ function sendToShop(){
   const who=user?("\nName: "+user.name+"\nPhone: "+user.phone):"";
   const msg="Hello Muthu Maligai! Please keep these items ready for me.\n\n"+listText()+who;
   window.open("https://wa.me/918124605001?text="+encodeURIComponent(msg),"_blank");
+  setTimeout(()=>toast("Thank you! Your list is sent to Muthu Maligai ✓"),600);
 }
 async function shareList(){if(navigator.share){try{await navigator.share({title:"Muthu Maligai Shopping List",text:listText(),url:shareLink()})}catch(e){}}else copyList()}
 let pendingShared=null;
