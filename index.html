@@ -399,11 +399,22 @@ function clearList(){if(confirm("Clear your whole shopping list?")){list=[];save
 function shareLink(){const data=list.map(i=>encodeURIComponent(i.id)+":"+Math.min(99,Math.max(1,i.qty))).join(",");return location.origin+location.pathname+"#list="+data}
 function listText(){return "🛒 MUTHU MALIGAI — My Shopping List\nOne Stop Shop for All Your Daily Needs\n\n"+list.map(i=>{const p=byId(i.id);return p?`${i.bought?"✓":"•"} ${p.name} x ${i.qty}`:""}).filter(Boolean).join("\n")+"\n\n📍 Visit: TMS Complex, Near SBI, Dindigul Road, Manapparai."+"\n📲 Open this list in our app: "+shareLink()+"\nBrowse products here, buy at the shop!"}
 async function copyList(){try{await navigator.clipboard.writeText(listText());toast("List copied ✓")}catch(e){prompt("Copy your list:",listText())}}
+function showThankYou(){
+  $("#ucard").innerHTML=`<div style="text-align:center">
+  <div style="font-size:54px">🙏</div>
+  <h2 style="color:var(--green,#003B0A);margin:6px 0">Thank You${user?", "+esc(String(user.name).split(" ")[0]):""}!</h2>
+  <p style="line-height:1.7">Your list is sent to <b>Muthu Maligai</b>.<br>Please press <b>Send</b> in WhatsApp if it is still open.<br>We will keep your items ready for you.</p>
+  <div class="uinfo" style="text-align:left">📍 <b>Muthu Maligai</b><br>TMS Complex, Near SBI,<br>Dindigul Road, Manapparai.</div>
+  <a href="https://www.google.com/maps/search/?api=1&query=10.60526014,78.41568577" target="_blank" rel="noopener" style="display:block;background:var(--gold,#F2C230);color:#003B0A;font-weight:800;padding:13px;border-radius:10px;text-decoration:none;margin-top:10px">📍 Get Directions</a>
+  <button class="ubtn" onclick="closeAccount();go('home')">Continue Shopping</button>
+  <button class="uclose" onclick="closeAccount()">Close</button></div>`;
+  $("#umodal").classList.add("on");
+}
 function sendToShop(){
   const who=user?("\nName: "+user.name+"\nPhone: "+user.phone):"";
   const msg="Hello Muthu Maligai! Please keep these items ready for me.\n\n"+listText()+who;
   window.open("https://wa.me/918124605001?text="+encodeURIComponent(msg),"_blank");
-  setTimeout(()=>toast("Thank you! Your list is sent to Muthu Maligai ✓"),600);
+  setTimeout(showThankYou,600);
 }
 async function shareList(){if(navigator.share){try{await navigator.share({title:"Muthu Maligai Shopping List",text:listText(),url:shareLink()})}catch(e){}}else copyList()}
 let pendingShared=null;
