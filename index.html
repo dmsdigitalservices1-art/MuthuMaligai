@@ -347,7 +347,9 @@ function productPage(){
  </div></div>
  ${section("Related Products",rel,p.subcategory)}`;
 }
+let pendingAdd=null;
 function addToList(id,qty){
+ if(!user){pendingAdd={id,qty};openAccount(true);return}
  const it=list.find(i=>i.id===id);
  if(it)it.qty+=qty; else list.push({id,qty,bought:false});
  save(K.list,list); counts(); syncListSoon(); toast("Added to My List ✓");
@@ -474,7 +476,7 @@ function syncListSoon(){
       list:list.map(i=>({id:i.id,name:(byId(i.id)||{}).name||"",qty:i.qty,bought:!!i.bought}))})}catch(e){/* silent: list stays local */}
   },800);
 }
-function openAccount(){
+function openAccount(forAdd){
   const card=$("#ucard");
   if(user){
     card.innerHTML=`<h2>👤 ${esc(user.name)}</h2><p>You are logged in. Your list is saved and available on any phone.</p>
@@ -483,7 +485,7 @@ function openAccount(){
     <button class="uclose" onclick="logoutUser()">Logout</button>
     <button class="uclose" onclick="closeAccount()">Close</button>`;
   }else{
-    card.innerHTML=`<h2>Login to save your list</h2><p>Your list will be saved and available on any phone.</p>
+    card.innerHTML=`<h2>${forAdd?"Please login to add to your list":"Login to save your list"}</h2><p>Your list will be saved and available on any phone.</p>
     <label for="uname">Your name</label><input id="uname" autocomplete="name" placeholder="e.g. Ravi Kumar">
     <label for="uphone">Phone number</label><input id="uphone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="10-digit mobile number">
     <div class="uerr" id="uerr"></div>
@@ -493,7 +495,7 @@ function openAccount(){
   $("#umodal").classList.add("on");
   const f=$("#uname"); if(f)setTimeout(()=>f.focus(),60);
 }
-function closeAccount(){$("#umodal").classList.remove("on")}
+function closeAccount(){$("#umodal").classList.remove("on");if(!user)pendingAdd=null}
 async function submitLogin(){
   const name=$("#uname").value.trim().slice(0,60);
   let phone=$("#uphone").value.replace(/\D/g,"");
@@ -508,8 +510,9 @@ async function submitLogin(){
     const d=await apiPost({action:"userLogin",name,phone});
     if(!d||!d.ok)throw new Error((d&&d.error)||"Login failed. Please try again.");
     user={name:d.user.name,phone:d.user.phone}; save(K.user,user);
-    mergeList(d.list); syncListSoon();
+    mergeList(d.list);
     closeAccount(); counts();
+    if(pendingAdd){const pa=pendingAdd;pendingAdd=null;addToList(pa.id,pa.qty)}else syncListSoon();
     toast("Welcome, "+user.name.split(" ")[0]+"! Your list is saved ✓");
   }catch(e){
     fail(e.message||"Login failed. Please check your internet and try again.");
