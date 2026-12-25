@@ -387,7 +387,8 @@ function listPage(){
  <button class="iconbtn" onclick="tickBought('${r.id}')">${r.bought?"↩ Undo":"✓ Bought"}</button>
  <button class="iconbtn danger" onclick="removeItem('${r.id}')">Remove</button></div>`;
  $("#app").innerHTML=`<div class="crumbs"><b>My Shopping List</b> • ${rows.reduce((a,r)=>a+r.qty,0)} items — show this list at the shop</div>`+
- (rows.length?`<div class="actions"><button class="primary" onclick="shareList()">📤 Share List</button>
+ (rows.length?`<div class="actions"><button class="primary" style="background:#25D366;color:#06351a" onclick="sendToShop()">💬 Send List to Shop</button>
+ <button class="primary" onclick="shareList()">📤 Share List</button>
  <button class="iconbtn" onclick="copyList()">📋 Copy List</button>
  <button class="iconbtn danger" onclick="clearList()">Clear List</button></div>
  ${pending.map(row).join("")}${bought.length?`<h3 style="margin:18px 0 10px;color:var(--green)">Bought ✓</h3>${bought.map(row).join("")}`:""}`
@@ -400,6 +401,11 @@ function clearList(){if(confirm("Clear your whole shopping list?")){list=[];save
 function shareLink(){const data=list.map(i=>encodeURIComponent(i.id)+":"+Math.min(99,Math.max(1,i.qty))).join(",");return location.origin+location.pathname+"#list="+data}
 function listText(){return "🛒 MUTHU MALIGAI — My Shopping List\nOne Stop Shop for All Your Daily Needs\n\n"+list.map(i=>{const p=byId(i.id);return p?`${i.bought?"✓":"•"} ${p.name} x ${i.qty}`:""}).filter(Boolean).join("\n")+"\n\n📍 Visit: TMS Complex, Near SBI, Dindigul Road, Manapparai."+"\n📲 Open this list in our app: "+shareLink()+"\nBrowse products here, buy at the shop!"}
 async function copyList(){try{await navigator.clipboard.writeText(listText());toast("List copied ✓")}catch(e){prompt("Copy your list:",listText())}}
+function sendToShop(){
+  const who=user?("\nName: "+user.name+"\nPhone: "+user.phone):"";
+  const msg="Hello Muthu Maligai! Please keep these items ready for me.\n\n"+listText()+who;
+  window.open("https://wa.me/918124605001?text="+encodeURIComponent(msg),"_blank");
+}
 async function shareList(){if(navigator.share){try{await navigator.share({title:"Muthu Maligai Shopping List",text:listText(),url:shareLink()})}catch(e){}}else copyList()}
 let pendingShared=null;
 function applyShared(){
