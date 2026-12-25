@@ -388,7 +388,6 @@ function listPage(){
  <button class="iconbtn danger" onclick="removeItem('${r.id}')">Remove</button></div>`;
  $("#app").innerHTML=`<div class="crumbs"><b>My Shopping List</b> • ${rows.reduce((a,r)=>a+r.qty,0)} items — show this list at the shop</div>`+
  (rows.length?`<div class="actions"><button class="primary" style="background:#25D366;color:#06351a" onclick="sendToShop()">💬 Send List to Shop</button>
- <button class="primary" onclick="shareList()">📤 Share List</button>
  <button class="iconbtn" onclick="copyList()">📋 Copy List</button>
  <button class="iconbtn danger" onclick="clearList()">Clear List</button></div>
  ${pending.map(row).join("")}${bought.length?`<h3 style="margin:18px 0 10px;color:var(--green)">Bought ✓</h3>${bought.map(row).join("")}`:""}`
