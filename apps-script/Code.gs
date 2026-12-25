@@ -6,6 +6,12 @@
  * POST { action:"setup", password, products:[...] }        first run only: sets admin password + seeds sheet
  * POST { action:"saveAll", password, products:[...] }      replaces whole catalogue (admin CRUD sync)
  * POST { action:"checkPassword", password }                -> { ok:true }
+ * POST { action:"userLogin", name, phone }                 -> { ok:true, user:{name,phone}, list:[...] }
+ * POST { action:"saveList", name, phone, list:[...] }      -> { ok:true, count }
+ * Customer login is Name + Phone only, NO PIN/password, by owner choice;
+ * the phone number identifies the customer. Sheet "Users": phone | name |
+ * createdAt | lastLogin. Sheet "Lists": phone | name | productId |
+ * productName | qty | bought | updatedAt (owner view: who added what).
  */
 var SHEET_NAME = 'Products';
 var HEADERS = ['id','name','category','subcategory','description','rating','available','keywords','image'];
@@ -80,6 +86,122 @@ function doGet() {
   });
 }
 
+
+var USERS_SHEET = 'Users';
+var USERS_HEADERS = ['phone','name','createdAt','lastLogin'];
+var LISTS_SHEET = 'Lists';
+var LISTS_HEADERS = ['phone','name','productId','productName','qty','bought','updatedAt'];
+
+function tab_(name, headers) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, sh.getMaxRows(), 1).setNumberFormat('@'); // phone stays text
+  }
+  return sh;
+}
+
+function normPhone_(raw) {
+  var d = String(raw || '').replace(/\D/g, '');
+  if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
+  return d;
+}
+
+function validName_(raw) {
+  var n = String(raw || '').trim().slice(0, 60);
+  return n;
+}
+
+function upsertUser_(name, phone) {
+  var sh = tab_(USERS_SHEET, USERS_HEADERS);
+  var last = sh.getLastRow();
+  var now = new Date();
+  if (last > 1) {
+    var rows = sh.getRange(2, 1, last - 1, USERS_HEADERS.length).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      if (normPhone_(rows[i][0]) === phone) {
+        sh.getRange(i + 2, 1, 1, USERS_HEADERS.length)
+          .setValues([[phone, name, rows[i][2] || now, now]]);
+        return;
+      }
+    }
+  }
+  sh.appendRow([phone, name, now, now]);
+}
+
+function readUserList_(phone) {
+  var sh = tab_(LISTS_SHEET, LISTS_HEADERS);
+  var last = sh.getLastRow();
+  var out = [];
+  if (last < 2) return out;
+  var rows = sh.getRange(2, 1, last - 1, LISTS_HEADERS.length).getValues();
+  for (var i = 0; i < rows.length; i++) {
+    if (normPhone_(rows[i][0]) !== phone || !rows[i][2]) continue;
+    out.push({
+      id: String(rows[i][2]),
+      qty: Math.min(99, Math.max(1, Number(rows[i][4]) || 1)),
+      bought: rows[i][5] === true || String(rows[i][5]).toLowerCase() === 'true'
+    });
+  }
+  return out;
+}
+
+function userLogin_(body) {
+  var name = validName_(body.name);
+  var phone = normPhone_(body.phone);
+  if (!name) return json_({ ok: false, error: 'Please enter your name.' });
+  if (phone.length !== 10) return json_({ ok: false, error: 'Please enter a valid 10-digit phone number.' });
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    upsertUser_(name, phone);
+    return json_({ ok: true, user: { name: name, phone: phone }, list: readUserList_(phone) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function saveUserList_(body) {
+  var name = validName_(body.name);
+  var phone = normPhone_(body.phone);
+  if (!name) return json_({ ok: false, error: 'Please enter your name.' });
+  if (phone.length !== 10) return json_({ ok: false, error: 'Please enter a valid 10-digit phone number.' });
+  if (!Array.isArray(body.list)) return json_({ ok: false, error: 'list array required.' });
+  if (body.list.length > 200) return json_({ ok: false, error: 'List is too large.' });
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    upsertUser_(name, phone);
+    var sh = tab_(LISTS_SHEET, LISTS_HEADERS);
+    var last = sh.getLastRow();
+    var keep = [];
+    if (last > 1) {
+      var rows = sh.getRange(2, 1, last - 1, LISTS_HEADERS.length).getValues();
+      for (var i = 0; i < rows.length; i++) {
+        if (normPhone_(rows[i][0]) !== phone) keep.push(rows[i]);
+      }
+      sh.getRange(2, 1, last - 1, LISTS_HEADERS.length).clearContent();
+    }
+    var now = new Date();
+    var mine = [];
+    for (var j = 0; j < body.list.length; j++) {
+      var it = body.list[j] || {};
+      if (!it.id) continue;
+      mine.push([phone, name, String(it.id), String(it.name || ''),
+        Math.min(99, Math.max(1, Number(it.qty) || 1)),
+        it.bought === true, now]);
+    }
+    var all = keep.concat(mine);
+    if (all.length) sh.getRange(2, 1, all.length, LISTS_HEADERS.length).setValues(all);
+    return json_({ ok: true, count: mine.length });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function doPost(e) {
   var body = {};
   try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) {}
@@ -97,6 +219,10 @@ function doPost(e) {
     }
     return json_({ ok: true, products: readProducts_() });
   }
+
+  // Customer login/list: Name + Phone only (no PIN, owner choice). No admin password.
+  if (body.action === 'userLogin') return userLogin_(body);
+  if (body.action === 'saveList') return saveUserList_(body);
 
   if (!saved) return json_({ ok: false, error: 'Setup not done yet.', setupDone: false });
   if (String(body.password || '') !== saved) {
