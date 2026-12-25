@@ -101,6 +101,90 @@ footer h4{color:var(--gold);margin-bottom:11px}footer a{display:block;padding:4p
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:820px){.loc{display:none}.listlay{grid-template-columns:1fr}.filters{display:none}.filters.open{display:block}.pd{grid-template-columns:1fr}.pd img.main{height:300px}.footin{grid-template-columns:1fr 1fr}.bottomnav{display:flex}.logo{font-size:19px}.hbtn{font-size:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}.rail .card{min-width:164px;max-width:164px}}
+
+/* ===== Responsive: mobile / tablet / PC ===== */
+html,body{overflow-x:clip}
+img{height:auto}
+.card,.cbody,.grow{min-width:0}
+.cname,.cdesc,.rowitem h3,.rowitem p{overflow-wrap:break-word}
+.strip,.rail{scrollbar-width:none}
+.strip::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+.chip,.viewall,.iconbtn,.tgl,.hbtn{min-height:40px}
+.chip{display:inline-flex;align-items:center}
+.heart{width:40px;height:40px}
+.sugg{max-height:60vh;overflow-y:auto;z-index:70}
+.sechead{gap:10px;flex-wrap:wrap}
+.footimg{height:auto}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(5,1fr)}.catgrid{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:1025px) and (max-width:1279px){.grid{grid-template-columns:repeat(4,1fr)}.catgrid{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:821px) and (max-width:1024px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .catgrid{grid-template-columns:repeat(5,1fr)}
+ .listlay{grid-template-columns:200px 1fr}
+ .pd{gap:16px;padding:16px}.pd img.main{height:340px}
+ .footin{grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+ .rail .card{min-width:180px;max-width:180px}
+ .logo{font-size:21px}.loc{display:none}
+}
+@media(max-width:900px){.pd{grid-template-columns:1fr}.pd img.main{height:min(70vw,380px)}}
+@media(min-width:641px) and (max-width:820px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .catgrid{grid-template-columns:repeat(4,1fr)}
+ .footin{grid-template-columns:1fr 1fr}
+ .slide img{height:min(52vw,360px)}
+}
+@media(max-width:820px){
+ .wrap{padding:12px 10px 96px}
+ .sec{padding:13px}
+ .copy{padding-bottom:88px}
+ .footin{padding-bottom:26px}
+ footer a{padding:8px 0}
+ .filters label{min-height:40px}
+ .toolbar select{flex:1 1 150px;min-height:44px}
+ .tgl{min-height:44px}
+}
+@media(max-width:640px){
+ .topin{flex-wrap:wrap;gap:8px 10px;padding:9px 10px}
+ .logo{font-size:18px;flex:1 1 auto}
+ .hbtn{font-size:12px;padding:8px 4px}
+ .search{order:3;flex:1 1 100%;min-width:0}
+ .search input{font-size:16px;padding:12px 48px 12px 14px}
+ .search .go{min-width:44px;min-height:38px}
+ .stripin{padding:8px 10px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .card img{height:128px}
+ .cbody{padding:9px 10px 11px}
+ .cname{font-size:14px}.cdesc{font-size:12px;min-height:34px}
+ .add{min-height:44px;padding:11px 6px;font-size:14px}
+ .rail{gap:10px}.rail .card{min-width:156px;max-width:156px}
+ .catgrid{grid-template-columns:repeat(3,1fr);gap:9px}
+ .cat{font-size:13px;padding-bottom:8px}.cat img{height:66px}
+ .slide img{height:56vw;min-height:190px}
+ .slide .cap{padding:36px 14px 14px}.slide p{font-size:14px}
+ .dots{right:12px;bottom:12px}
+ .sechead h2{font-size:19px}
+ .pd{padding:14px;gap:14px}.pd h1{font-size:25px}
+ .bigadd{flex:1 1 160px;min-height:50px;padding:14px 16px}
+ .wishbtn{min-height:50px}
+ .rowitem{flex-wrap:wrap;gap:10px;padding:10px}
+ .rowitem img{width:64px;height:58px}
+ .rowitem .grow{flex:1 1 150px}
+ .grid.list .card img{width:104px;height:100px;flex:0 0 auto}
+ .grid.list .cbody{min-width:0}
+ .actions .primary,.actions .iconbtn{flex:1 1 auto;min-height:46px}
+ .footin{grid-template-columns:1fr;gap:18px;padding:26px 14px 22px}
+ .empty{padding:34px 14px}
+}
+@media(min-width:521px) and (max-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.card img{height:140px}}
+@media(max-width:400px){
+ .logo{font-size:16px}.logo small{font-size:8.5px}
+ .hbtn{font-size:11px}
+ .card img{height:112px}
+ .rail .card{min-width:146px;max-width:146px}
+ .cat{font-size:12px}.cat img{height:56px}
+ .slide h1{font-size:22px}
+ .qty button{width:38px}
+}
 </style></head><body>
 <header class="topbar"><div class="topin">
 <div class="logo" onclick="go('home')">MUTHU MALIGAI<small>ONE STOP SHOP • DAILY NEEDS</small></div>
