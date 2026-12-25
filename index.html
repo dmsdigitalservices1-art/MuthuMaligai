@@ -474,12 +474,15 @@ function normProducts(arr){
     available:p.available===true||String(p.available).toLowerCase()==="true",
     keywords:String(p.keywords||""),image:String(p.image||"")}));
 }
-/* Gradual sheet seeding: website always shows all starter products;
-   sheet products override starter ones by id, sheet-only products append. */
-function mergeCatalogue(sheetArr){
-  const byIdMap=new Map(STARTER.map(p=>[p.id,JSON.parse(JSON.stringify(p))]));
+/* Gradual sheet seeding: website shows all starter products except ones the
+   owner deleted (deletedIds tombstones from the Sheet); sheet products
+   override starter ones by id, sheet-only products append. */
+function mergeCatalogue(sheetArr,deletedIds){
+  const gone=new Set(Array.isArray(deletedIds)?deletedIds.map(String):[]);
+  const byIdMap=new Map(STARTER.filter(p=>!gone.has(p.id)).map(p=>[p.id,JSON.parse(JSON.stringify(p))]));
   const extra=[];
   for(const sp of sheetArr){
+    if(gone.has(sp.id))continue;
     if(byIdMap.has(sp.id))byIdMap.set(sp.id,sp); else extra.push(sp);
   }
   return [...byIdMap.values(),...extra];
@@ -489,10 +492,11 @@ async function syncFromSheet(){
   try{
     const r=await fetch(API_URL);
     const d=await r.json();
-    if(d&&d.ok&&Array.isArray(d.products)&&d.products.length){
+    if(d&&d.ok&&Array.isArray(d.products)){
       const fresh=normProducts(d.products);
-      if(!fresh.length)return;
-      products=mergeCatalogue(fresh);
+      /* Even with an empty Products tab, tombstones must still apply, and
+         the merged result replaces the cached catalogue (deleted items go). */
+      products=mergeCatalogue(fresh,d.deletedIds);
       save(K.cat,products); /* cache for instant load / offline */
       if(view.name==="listing"){
         listState.items=listState.sub?products.filter(p=>p.subcategory===listState.sub)

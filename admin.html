@@ -187,21 +187,20 @@ $("#pform").addEventListener("submit",e=>{
  available:$("#favail").value==="true",keywords:$("#fkeywords").value.trim(),image:$("#fimage").value.trim()};
  const i=products.findIndex(p=>p.id===id);
  if(i>=0)products[i]=data; else products.unshift(data);
- sheetIds.add(id); /* new/edited product goes to the Sheet (one-by-one growth) */
+ sheetIds.add(id); deletedIds.delete(id); /* new/edited product goes to the Sheet (one-by-one growth) */
  closeForm(); renderTable(); syncToSheet(i>=0?"Product updated ✓":"Product added ✓");
 });
 function delProduct(id){
  const p=products.find(x=>x.id===id);
  if(!confirm(`Delete "${p?p.name:id}"? This cannot be undone.`))return;
- const wasInSheet=sheetIds.has(id);
  sheetIds.delete(id);
+ deletedIds.add(id); /* tombstone: stays deleted for all customers, even if never seeded to the Sheet */
  products=products.filter(x=>x.id!==id); renderTable();
- if(API_URL&&!wasInSheet){persist();toast("Product deleted ✓ (was not in the Sheet yet)");return}
  syncToSheet("Product deleted ✓");
 }
 function toggleStock(id){
  const p=products.find(x=>x.id===id); if(!p)return;
- p.available=!p.available; sheetIds.add(id); renderTable();
+ p.available=!p.available; sheetIds.add(id); deletedIds.delete(id); renderTable();
  syncToSheet(`${p.name}: ${p.available?"Available":"Out of Stock"} ✓`);
 }
 function exportJSON(){
@@ -217,14 +216,16 @@ function importJSON(input){
    const data=JSON.parse(t);
    if(!Array.isArray(data)||!data.length||!data.every(p=>p.id&&p.name&&p.subcategory&&p.image))throw new Error("bad");
    if(!confirm(`Import ${data.length} products? This replaces the current catalogue${API_URL?" on the live website for all customers":" on this device"}.`))return;
-   products=data; sheetIds=new Set(data.map(p=>p.id)); renderTable(); syncToSheet("Catalogue imported ✓",true);
+   products=data; sheetIds=new Set(data.map(p=>p.id));
+   deletedIds=new Set(STARTER.map(p=>p.id).filter(id=>!sheetIds.has(id))); /* starter items not imported must not reappear */
+   renderTable(); syncToSheet("Catalogue imported ✓",true);
   }catch(e){alert("That file is not a valid Muthu Maligai catalogue JSON.")}
   input.value="";
  });
 }
 function resetCatalog(){
  if(!confirm(`Reset to the 80-product starter catalogue? Your changes${API_URL?" on the live website":" on this device"} will be lost.`))return;
- products=JSON.parse(JSON.stringify(STARTER)); sheetIds=new Set(products.map(p=>p.id)); renderTable(); syncToSheet("Starter catalogue restored ✓",true);
+ products=JSON.parse(JSON.stringify(STARTER)); sheetIds=new Set(products.map(p=>p.id)); deletedIds=new Set(); renderTable(); syncToSheet("Starter catalogue restored ✓",true);
 }
 fillSubs();
 /* --- Google Sheet backend: password gate + saveAll sync --- */
@@ -233,10 +234,16 @@ let sheetProducts=null;
 /* Gradual seeding: only sheetIds products are written to the Sheet.
    Starter products not yet in the Sheet still show here and on the website. */
 let sheetIds=new Set();
+/* Tombstones: ids the owner deleted (incl. starter products never seeded
+   to the Sheet). Excluded from the catalogue everywhere until re-added. */
+let deletedIds=new Set();
 function mergeCatalogue(sheetArr){
-  const m=new Map(STARTER.map(p=>[p.id,JSON.parse(JSON.stringify(p))]));
+  const m=new Map(STARTER.filter(p=>!deletedIds.has(p.id)).map(p=>[p.id,JSON.parse(JSON.stringify(p))]));
   const extra=[];
-  for(const sp of sheetArr){ if(m.has(sp.id))m.set(sp.id,sp); else extra.push(sp); }
+  for(const sp of sheetArr){
+    if(deletedIds.has(sp.id))continue;
+    if(m.has(sp.id))m.set(sp.id,sp); else extra.push(sp);
+  }
   return [...m.values(),...extra];
 }
 function remainingStarter(){
@@ -276,7 +283,7 @@ async function syncToSheet(successMsg,fullCatalogue){
   toast("Saving to Google Sheet…",4000);
   const payload=fullCatalogue?products:products.filter(p=>sheetIds.has(p.id));
   try{
-    const d=await apiPost({action:"saveAll",password:adminPw,products:payload});
+    const d=await apiPost({action:"saveAll",password:adminPw,products:payload,deletedIds:[...deletedIds]});
     if(d&&d.ok){sheetIds=new Set(payload.map(p=>p.id));updateBatchBtn();
       toast(successMsg+" Saved to Google Sheet ✓ — live website updated for all customers.");}
     else toast("⚠️ Saved on this device only — Google Sheet save failed: "+((d&&d.error)||"unknown error")+". Customers will NOT see this change yet.",6000);
@@ -313,6 +320,7 @@ async function doSetup(){
     if(d&&d.ok){
       adminPw=p1;sessionStorage.setItem("mm_admin_pw",p1);
       const seeded=(Array.isArray(d.products)&&d.products.length)?normProducts(d.products):seed;
+      deletedIds=new Set(Array.isArray(d.deletedIds)?d.deletedIds.map(String):[]);
       sheetIds=new Set(seeded.map(p=>p.id));
       products=mergeCatalogue(seeded);persist();
       showAdmin();toast("Setup complete ✓ First 20 products saved to Google Sheet. Add the balance day by day.");
@@ -341,13 +349,14 @@ async function doLogin(){
   }catch(e){err.textContent="Could not reach the Google Sheet. Check internet and try again."}
 }
 async function initSheet(){
-  $("#note").innerHTML="ℹ️ <b>Google Sheet connected:</b> product changes here save to the Google Sheet and reflect on the <b>live website for all customers</b>. Products are added to the Sheet gradually (first 20, then day by day) — the website shows all products either way. Export JSON still works as a backup.";
+  $("#note").innerHTML="ℹ️ <b>Google Sheet connected:</b> product changes here save to the Google Sheet and reflect on the <b>live website for all customers</b>. All ${STARTER.length} products can be added, edited, deleted and stock-toggled here right now; products are still added to the Sheet gradually (first 20, then day by day) and the website shows all products either way. Export JSON still works as a backup.";
   gateCard(`<h2 style="font-family:Fraunces,serif;color:var(--green)">Loading catalogue…</h2><p style="margin-top:8px">Connecting to the Google Sheet.</p>`);
   try{
     const r=await fetch(API_URL);
     const d=await r.json();
     if(!d||!d.ok)throw new Error("bad response");
     sheetProducts=normProducts(d.products||[]);
+    deletedIds=new Set(Array.isArray(d.deletedIds)?d.deletedIds.map(String):[]);
     if(!d.setupDone){showSetup();return}
     if(adminPw){
       const c=await apiPost({action:"checkPassword",password:adminPw});

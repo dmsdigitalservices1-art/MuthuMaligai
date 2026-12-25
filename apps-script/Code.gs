@@ -2,9 +2,13 @@
  * Muthu Maligai — Google Sheet product backend.
  * Bound to the "Muthu Maligai Products" spreadsheet.
  * Sheet "Products" columns: id | name | category | subcategory | description | rating | available | keywords | image
- * GET  -> { ok:true, setupDone:bool, products:[...] }
+ * GET  -> { ok:true, setupDone:bool, products:[...], deletedIds:[...] }
  * POST { action:"setup", password, products:[...] }        first run only: sets admin password + seeds sheet
- * POST { action:"saveAll", password, products:[...] }      replaces whole catalogue (admin CRUD sync)
+ * POST { action:"saveAll", password, products:[...], deletedIds:[...] }
+ *        replaces Products tab + Deleted tab (admin CRUD sync). deletedIds are
+ *        tombstones: starter products the owner deleted before they were ever
+ *        seeded into the Sheet, so they stay deleted for every customer
+ *        without bulk-seeding the remaining starter products.
  * POST { action:"checkPassword", password }                -> { ok:true }
  * POST { action:"userLogin", name, phone }                 -> { ok:true, user:{name,phone}, list:[...] }
  * POST { action:"saveList", name, phone, list:[...] }      -> { ok:true, count }
@@ -51,25 +55,53 @@ function readProducts_() {
   return out;
 }
 
-function writeProducts_(products) {
+function writeProductsInner_(products) {
   var sh = sheet_();
+  var last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, HEADERS.length).clearContent();
+  if (products && products.length) {
+    var values = products.map(function (p) {
+      return [String(p.id || ''), String(p.name || ''), String(p.category || ''),
+        String(p.subcategory || ''), String(p.description || ''),
+        Number(p.rating) || 0, p.available !== false,
+        String(p.keywords || ''), String(p.image || '')];
+    });
+    sh.getRange(2, 1, values.length, HEADERS.length).setValues(values);
+  }
+}
+
+function writeProducts_(products) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
-  try {
-    var last = sh.getLastRow();
-    if (last > 1) sh.getRange(2, 1, last - 1, HEADERS.length).clearContent();
-    if (products && products.length) {
-      var values = products.map(function (p) {
-        return [String(p.id || ''), String(p.name || ''), String(p.category || ''),
-          String(p.subcategory || ''), String(p.description || ''),
-          Number(p.rating) || 0, p.available !== false,
-          String(p.keywords || ''), String(p.image || '')];
-      });
-      sh.getRange(2, 1, values.length, HEADERS.length).setValues(values);
-    }
-  } finally {
-    lock.releaseLock();
+  try { writeProductsInner_(products); } finally { lock.releaseLock(); }
+}
+
+var DELETED_SHEET = 'Deleted';
+var DELETED_HEADERS = ['id'];
+
+function readDeletedIds_() {
+  var sh = tab_(DELETED_SHEET, DELETED_HEADERS);
+  var last = sh.getLastRow();
+  if (last < 2) return [];
+  var rows = sh.getRange(2, 1, last - 1, 1).getValues();
+  var out = [], seen = {};
+  for (var i = 0; i < rows.length; i++) {
+    var id = String(rows[i][0] || '').trim();
+    if (id && !seen[id]) { seen[id] = true; out.push(id); }
   }
+  return out;
+}
+
+function writeDeletedIdsInner_(deletedIds) {
+  var sh = tab_(DELETED_SHEET, DELETED_HEADERS);
+  var last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, 1).clearContent();
+  var seen = {}, values = [];
+  (deletedIds || []).forEach(function (raw) {
+    var id = String(raw || '').trim();
+    if (id && !seen[id] && values.length < 1000) { seen[id] = true; values.push([id]); }
+  });
+  if (values.length) sh.getRange(2, 1, values.length, 1).setValues(values);
 }
 
 function json_(obj) {
@@ -82,7 +114,8 @@ function doGet() {
   return json_({
     ok: true,
     setupDone: !!props.getProperty('ADMIN_PASSWORD'),
-    products: readProducts_()
+    products: readProducts_(),
+    deletedIds: readDeletedIds_()
   });
 }
 
@@ -217,7 +250,7 @@ function doPost(e) {
     if (body.products && body.products.length && readProducts_().length === 0) {
       writeProducts_(body.products);
     }
-    return json_({ ok: true, products: readProducts_() });
+    return json_({ ok: true, products: readProducts_(), deletedIds: readDeletedIds_() });
   }
 
   // Customer login/list: Name + Phone only (no PIN, owner choice). No admin password.
@@ -232,8 +265,17 @@ function doPost(e) {
   if (body.action === 'checkPassword') return json_({ ok: true });
   if (body.action === 'saveAll') {
     if (!Array.isArray(body.products)) return json_({ ok: false, error: 'products array required.' });
-    writeProducts_(body.products);
-    return json_({ ok: true, count: body.products.length, products: readProducts_() });
+    var lock = LockService.getScriptLock();
+    lock.waitLock(20000);
+    try {
+      writeProductsInner_(body.products);
+      // Tombstones replace the Deleted tab when sent; absent = leave as-is
+      // (older admin versions that do not know about deletedIds).
+      if (Array.isArray(body.deletedIds)) writeDeletedIdsInner_(body.deletedIds);
+    } finally {
+      lock.releaseLock();
+    }
+    return json_({ ok: true, count: body.products.length, products: readProducts_(), deletedIds: readDeletedIds_() });
   }
   return json_({ ok: false, error: 'Unknown action.' });
 }
