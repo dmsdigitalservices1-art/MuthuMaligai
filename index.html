@@ -622,14 +622,26 @@ async function installApp(){
   }
 }
 if(isStandalone()){var ib=document.getElementById('installBtn');if(ib)ib.style.display='none'}
-/* QR scan (?install=1): show install banner immediately */
+/* QR scan (?install=1): full welcome page with install */
 if(/[?&]install=1/.test(location.search)&&!isStandalone()){
-  var bar=document.createElement('div');
-  bar.style.cssText='position:fixed;left:12px;right:12px;bottom:76px;z-index:200;background:#003B0A;color:#fff;border:2px solid #F2C230;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);font-family:Outfit,system-ui,sans-serif';
-  bar.innerHTML='<img src="icon-192.png" alt="" style="width:48px;height:48px;border-radius:12px"><div style="flex:1"><b style="display:block;font-size:16px">Install Muthu Maligai App</b><span style="font-size:13px;color:#d9ecd9">Browse products here, buy at the shop!</span></div><button id="qrInstallBtn" style="background:#F2C230;color:#003B0A;font-weight:800;border:0;border-radius:999px;padding:12px 18px;font-size:15px;cursor:pointer">Install</button><button id="qrInstallX" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:6px">✕</button>';
-  document.body.appendChild(bar);
-  document.getElementById('qrInstallBtn').onclick=function(){installApp()};
-  document.getElementById('qrInstallX').onclick=function(){bar.remove()};
+  var w=document.createElement('div');
+  w.id='welcomePage';
+  w.style.cssText='position:fixed;inset:0;z-index:300;background:linear-gradient(180deg,#003B0A 0%,#0a5c1c 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;font-family:Outfit,system-ui,sans-serif';
+  w.innerHTML='<img src="icon-512.png" alt="Muthu Maligai" style="width:110px;height:110px;border-radius:26px;border:3px solid #F2C230;box-shadow:0 14px 36px rgba(0,0,0,.4)">'
+    +'<h1 style="font-family:Fraunces,serif;font-size:38px;line-height:1.15;margin:22px 0 8px">Welcome to<br><span style="color:#F2C230">Muthu Maligai</span></h1>'
+    +'<p style="font-size:18px;color:#d9ecd9;margin:0 0 6px">🛒 Browse products here, buy at the shop!</p>'
+    +'<p style="font-size:14px;color:#b9d8b9;margin:0 0 30px">TMS Complex, Near SBI, Dindigul Road, Manapparai<br>Open Daily 7 AM – 10:30 PM</p>'
+    +'<button id="welcomeInstall" style="background:#F2C230;color:#003B0A;font-weight:800;border:0;border-radius:999px;padding:16px 34px;font-size:18px;cursor:pointer;width:min(340px,90vw);box-shadow:0 10px 26px rgba(0,0,0,.35)">📲 Install App</button>'
+    +'<button id="welcomeBrowse" style="background:transparent;color:#fff;font-weight:700;border:2px solid #F2C230;border-radius:999px;padding:14px 34px;font-size:16px;cursor:pointer;width:min(340px,90vw);margin-top:14px">Browse Products →</button>'
+    +'<p style="font-size:13px;color:#b9d8b9;margin-top:22px">Install pannitu login panna, unga list save aagum</p>';
+  document.body.appendChild(w);
+  document.getElementById('welcomeInstall').onclick=function(){installApp()};
+  document.getElementById('welcomeBrowse').onclick=function(){w.remove()};
+}
+/* Installed app first open: ask login if not logged in */
+if(isStandalone()&&!localStorage.getItem('mm_user')&&!sessionStorage.getItem('mm_login_asked')){
+  sessionStorage.setItem('mm_login_asked','1');
+  window.addEventListener('load',function(){setTimeout(function(){if(typeof openAccount==='function')openAccount()},700)});
 }
 </script>
 </body></html>
