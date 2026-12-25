@@ -397,9 +397,32 @@ function chgQty(id,d){const i=list.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i
 function tickBought(id){const i=list.find(x=>x.id===id);if(i)i.bought=!i.bought;save(K.list,list);syncListSoon();listPage()}
 function removeItem(id){list=list.filter(x=>x.id!==id);save(K.list,list);counts();syncListSoon();listPage();toast("Removed from list")}
 function clearList(){if(confirm("Clear your whole shopping list?")){list=[];save(K.list,list);counts();syncListSoon();listPage()}}
-function listText(){return "Muthu Maligai — My Shopping List\n"+list.map(i=>{const p=byId(i.id);return p?`${i.bought?"✓":"•"} ${p.name} x ${i.qty}`:""}).filter(Boolean).join("\n")+"\nVisit: TMS Complex, Near SBI, Dindigul Road, Manapparai."}
+function shareLink(){const data=list.map(i=>encodeURIComponent(i.id)+":"+Math.min(99,Math.max(1,i.qty))).join(",");return location.origin+location.pathname+"#list="+data}
+function listText(){return "🛒 MUTHU MALIGAI — My Shopping List\nOne Stop Shop for All Your Daily Needs\n\n"+list.map(i=>{const p=byId(i.id);return p?`${i.bought?"✓":"•"} ${p.name} x ${i.qty}`:""}).filter(Boolean).join("\n")+"\n\n📍 Visit: TMS Complex, Near SBI, Dindigul Road, Manapparai."+"\n📲 Open this list in our app: "+shareLink()+"\nBrowse products here, buy at the shop!"}
 async function copyList(){try{await navigator.clipboard.writeText(listText());toast("List copied ✓")}catch(e){prompt("Copy your list:",listText())}}
-async function shareList(){if(navigator.share){try{await navigator.share({title:"Muthu Maligai Shopping List",text:listText()})}catch(e){}}else copyList()}
+async function shareList(){if(navigator.share){try{await navigator.share({title:"Muthu Maligai Shopping List",text:listText(),url:shareLink()})}catch(e){}}else copyList()}
+let pendingShared=null;
+function applyShared(){
+  if(!pendingShared||!pendingShared.length)return;
+  const rest=[];let added=0;
+  for(const it of pendingShared){
+    if(!byId(it.id)){rest.push(it);continue}
+    const cur=list.find(x=>x.id===it.id);
+    if(cur)cur.qty=Math.max(cur.qty,it.qty); else list.push({id:it.id,qty:it.qty,bought:false});
+    added++;
+  }
+  pendingShared=rest;
+  if(added){save(K.list,list);counts();syncListSoon();toast("Family list added to My List ✓");go("list")}
+  if(!rest.length&&location.hash.startsWith("#list="))history.replaceState(null,"",location.pathname+location.search);
+}
+function importSharedList(){
+  if(!location.hash.startsWith("#list="))return;
+  pendingShared=location.hash.slice(6).split(",").map(part=>{
+    const i=part.lastIndexOf(":");if(i<1)return null;
+    try{return{id:decodeURIComponent(part.slice(0,i)),qty:Math.min(99,Math.max(1,parseInt(part.slice(i+1))||1))}}catch(e){return null}
+  }).filter(Boolean);
+  applyShared();
+}
 function catsPage(){
  $("#app").innerHTML=`<div class="crumbs"><b>All Categories</b></div><section class="sec"><div class="catgrid">
  ${Object.entries(CATS).map(([s,c])=>{const p=products.find(x=>x.subcategory===s);return `<div class="cat" onclick="openCat('${s}')"><img src="${p?p.image:HEADER_IMG}" alt=""><div>${c.icon} ${c.label}</div><small>${c.category==="kids"?"Kids":"Grocery"}</small></div>`}).join("")}
@@ -425,6 +448,7 @@ $("#q").addEventListener("input",e=>{
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#sugg").style.display="none"});
 render();
+importSharedList();
 
 /* --- Google Sheet catalogue sync (customers: silent, no error UI) --- */
 function normProducts(arr){
@@ -459,6 +483,7 @@ async function syncFromSheet(){
           :listState.items.map(i=>byId(i.id)).filter(Boolean);
       }
       render();
+      applyShared();
     }
   }catch(e){/* offline / sheet not ready: keep cached or starter catalogue */}
 }
