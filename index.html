@@ -622,5 +622,14 @@ async function installApp(){
   }
 }
 if(isStandalone()){var ib=document.getElementById('installBtn');if(ib)ib.style.display='none'}
+/* QR scan (?install=1): show install banner immediately */
+if(/[?&]install=1/.test(location.search)&&!isStandalone()){
+  var bar=document.createElement('div');
+  bar.style.cssText='position:fixed;left:12px;right:12px;bottom:76px;z-index:200;background:#003B0A;color:#fff;border:2px solid #F2C230;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);font-family:Outfit,system-ui,sans-serif';
+  bar.innerHTML='<img src="icon-192.png" alt="" style="width:48px;height:48px;border-radius:12px"><div style="flex:1"><b style="display:block;font-size:16px">Install Muthu Maligai App</b><span style="font-size:13px;color:#d9ecd9">Browse products here, buy at the shop!</span></div><button id="qrInstallBtn" style="background:#F2C230;color:#003B0A;font-weight:800;border:0;border-radius:999px;padding:12px 18px;font-size:15px;cursor:pointer">Install</button><button id="qrInstallX" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:6px">✕</button>';
+  document.body.appendChild(bar);
+  document.getElementById('qrInstallBtn').onclick=function(){installApp()};
+  document.getElementById('qrInstallX').onclick=function(){bar.remove()};
+}
 </script>
 </body></html>
