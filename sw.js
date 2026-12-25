@@ -1,7 +1,7 @@
 /* Muthu Maligai PWA service worker: website + installable app.
    HTML: network-first (updates show immediately, cache fallback offline).
    Same-origin static: stale-while-revalidate. API/cross-origin: network only. */
-var CACHE = 'muthu-maligai-v15';
+var CACHE = 'muthu-maligai-v16';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
