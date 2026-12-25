@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#003B0A">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Muthu Maligai">
 <title>Muthu Maligai — One Stop Shop for All Your Daily Needs</title>
 <meta name="description" content="Muthu Maligai, TMS Complex, Near SBI, Dindigul Road, Manapparai. Browse grocery and kids products, add to your list, and buy easily at the shop.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,6 +231,7 @@ img{height:auto}
 <a href="https://www.facebook.com/share/1CZtXqzpCd/" target="_blank" rel="noopener" style="background:#1877F2;color:#fff;font-weight:800;padding:11px 16px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">👍 Facebook</a>
 <a href="https://whatsapp.com/channel/0029Vb9ZT11CXC3KEWYPFt3t" target="_blank" rel="noopener" style="background:#25D366;color:#06351a;font-weight:800;padding:11px 16px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">💬 WhatsApp Channel</a>
 <a href="https://www.google.com/maps/search/?api=1&query=10.60526014,78.41568577" target="_blank" rel="noopener" style="background:var(--gold,#F2C230);color:#003B0A;font-weight:800;padding:11px 16px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">📍 Get Directions</a>
+<button id="installBtn" onclick="installApp()" style="background:#003B0A;color:#F2C230;font-weight:800;padding:11px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;border:2px solid #F2C230">📲 Install App</button>
 </div>
 </div>
 </div><div class="copy">© Muthu Maligai, Manapparai • One Stop Shop for All Your Daily Needs</div></footer>
@@ -534,4 +542,30 @@ if(user&&API_URL){ /* background refresh: merge server list, never fight local e
   apiPost({action:"userLogin",name:user.name,phone:user.phone})
     .then(d=>{if(d&&d.ok){mergeList(d.list);syncListSoon()}}).catch(()=>{});
 }
-</script></body></html>
+</script>
+<script>
+/* --- PWA: installable app + website --- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e});
+window.addEventListener('appinstalled',function(){deferredInstall=null;var b=document.getElementById('installBtn');if(b)b.style.display='none';if(typeof toast==='function')toast('Muthu Maligai app installed ✓')});
+function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+async function installApp(){
+  if(isStandalone()){toast('You are already using the Muthu Maligai app ✓');return}
+  if(deferredInstall){
+    deferredInstall.prompt();
+    try{await deferredInstall.userChoice}catch(e){}
+    deferredInstall=null;return;
+  }
+  var ua=navigator.userAgent||'';
+  if(/iphone|ipad|ipod/i.test(ua)){
+    toast('Tap Share ⬆ then "Add to Home Screen" to install the app');
+  }else{
+    toast('Open browser menu ⋮ then tap "Install app" / "Add to Home Screen"');
+  }
+}
+if(isStandalone()){var ib=document.getElementById('installBtn');if(ib)ib.style.display='none'}
+</script>
+</body></html>
