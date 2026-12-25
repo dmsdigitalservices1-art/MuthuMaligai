@@ -117,3 +117,7 @@ td img { width: 58px; height: 58px; object-fit: cover; border-radius: 10px; back
   .two { grid-template-columns: 1fr; }
   .sheet { padding: 18px 14px; }
 }
+
+/* Gold outer frame line */
+body::after{content:"";position:fixed;inset:6px;border:3px solid #F2C230;border-radius:14px;pointer-events:none;z-index:999;box-shadow:inset 0 0 0 2px rgba(0,59,10,.25)}
+@media(max-width:640px){body::after{inset:4px;border-width:2px;border-radius:10px}}
