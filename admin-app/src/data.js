@@ -57,6 +57,28 @@ export const STARTER = [
   "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/brown-rice.webp"
  },
  {
+  "id": "p81",
+  "name": "Pongal Rice",
+  "category": "grocery",
+  "subcategory": "rice",
+  "description": "Raw pongal rice for soft, tasty pongal. Cooks well with moong dal, pepper and ghee.",
+  "rating": 4.6,
+  "available": true,
+  "keywords": "pongal rice raw sri murugan ven pongal",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/pongal-rice.jpg"
+ },
+ {
+  "id": "p82",
+  "name": "India Gate Basmati Rice",
+  "category": "grocery",
+  "subcategory": "rice",
+  "description": "India Gate classic basmati with extra long grains. Rich aroma for biryani and pulao.",
+  "rating": 4.8,
+  "available": true,
+  "keywords": "india gate basmati rice biryani pulao",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/india-gate-basmati-rice.jpg"
+ },
+ {
   "id": "p6",
   "name": "Wheat Flour (Atta)",
   "category": "grocery",
