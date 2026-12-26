@@ -520,9 +520,7 @@ async function syncFromSheet(){
     const d=await r.json();
     if(d&&d.ok&&Array.isArray(d.products)){
       const st=(d.products||[]).find(x=>x&&x.id==="__shop_status__");
-      const badge=document.getElementById("shopStatus");
-      if(badge&&st){const v=String(st.name||"open").toLowerCase();
-        badge.textContent=v==="closed"?" • 🔴 Closed now (இப்போது மூடியுள்ளது)":v==="lunch"?" • 🟡 Lunch break (மதிய இடைவேளை)":" • 🟢 Open now (திறந்துள்ளது)";}
+      if(st)paintShopStatus(String(st.name||"open").toLowerCase());
       const fresh=normProducts((d.products||[]).filter(x=>x&&x.id!=="__shop_status__"));
       /* Even with an empty Products tab, tombstones must still apply, and
          the merged result replaces the cached catalogue (deleted items go). */
@@ -537,6 +535,11 @@ async function syncFromSheet(){
     }
   }catch(e){/* offline / sheet not ready: keep cached or starter catalogue */}
 }
+function paintShopStatus(v){const badge=document.getElementById("shopStatus");if(!badge)return;
+ badge.textContent=v==="closed"?" • 🔴 Closed now (இப்போது மூடியுள்ளது)":v==="lunch"?" • 🟡 Lunch break (மதிய இடைவேளை)":" • 🟢 Open now (திறந்துள்ளது)";}
+(function(){const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+ const mins=now.getHours()*60+now.getMinutes();
+ paintShopStatus(mins>=420&&mins<1350?"open":"closed");})();
 syncFromSheet();
 
 /* --- Customer login (Name + Phone only, no PIN) + My List saved to Sheet --- */
