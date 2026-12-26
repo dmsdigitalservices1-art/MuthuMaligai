@@ -134,6 +134,72 @@ export const STARTER = [
   "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/naga-gram-flour.png"
  },
  {
+  "id": "p83",
+  "name": "Corn Flour (Sola Maavu)",
+  "category": "grocery",
+  "subcategory": "flours",
+  "description": "Fine corn flour for soups, gravies and crispy fries. Smooth thickener for everyday cooking.",
+  "rating": 4.4,
+  "available": true,
+  "keywords": "corn flour sola maavu thickener soup",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/corn-flour.jpg"
+ },
+ {
+  "id": "p84",
+  "name": "Bajra / Kambu Flour",
+  "category": "grocery",
+  "subcategory": "flours",
+  "description": "Pearl millet kambu flour, rich in fibre. Good for kambu koozh, dosa and roti.",
+  "rating": 4.6,
+  "available": true,
+  "keywords": "bajra kambu flour pearl millet koozh",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/kambu-flour.jpg"
+ },
+ {
+  "id": "p85",
+  "name": "Jowar / Cholam Flour",
+  "category": "grocery",
+  "subcategory": "flours",
+  "description": "Sorghum cholam flour, naturally gluten free. Soft rotis and healthy dosas made easy.",
+  "rating": 4.5,
+  "available": true,
+  "keywords": "jowar cholam flour sorghum roti",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/cholam-flour.jpg"
+ },
+ {
+  "id": "p86",
+  "name": "Urad Flour (Ulundhu Maavu)",
+  "category": "grocery",
+  "subcategory": "flours",
+  "description": "Black gram urad flour for idli, dosa and murukku. Gives soft, fluffy batter.",
+  "rating": 4.6,
+  "available": true,
+  "keywords": "urad flour ulundhu maavu black gram idli dosa",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/urad-flour.jpg"
+ },
+ {
+  "id": "p87",
+  "name": "Puttu Maavu",
+  "category": "grocery",
+  "subcategory": "flours",
+  "description": "Roasted rice flour for soft puttu. Steam with coconut for a tasty breakfast.",
+  "rating": 4.7,
+  "available": true,
+  "keywords": "puttu maavu podi roasted rice flour",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/puttu-maavu.jpg"
+ },
+ {
+  "id": "p88",
+  "name": "Sooji / Rava",
+  "category": "grocery",
+  "subcategory": "flours",
+  "description": "Fine sooji rava for upma, kesari and rava dosa. Cooks quick and fluffy.",
+  "rating": 4.5,
+  "available": true,
+  "keywords": "sooji rava semolina upma kesari",
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/sooji-rava.jpg"
+ },
+ {
   "id": "p11",
   "name": "Toor Dal",
   "category": "grocery",
