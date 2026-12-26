@@ -27,7 +27,7 @@ function mergeCatalogue(sheetArr, deletedIds) {
   const m = new Map(STARTER.map((p) => [p.id, clone(p)]));
   const extra = [];
   for (const sp of sheetArr || []) {
-    if (m.has(sp.id)) m.set(sp.id, sp);
+    if (m.has(sp.id)) { const st = m.get(sp.id); m.set(sp.id, sp.image && sp.image.includes("wikimedia.org") ? { ...sp, image: st.image } : sp); }
     else extra.push(sp);
   }
   return [...m.values(), ...extra].filter((p) => !dead.has(p.id));

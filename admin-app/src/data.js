@@ -10,7 +10,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "ponni arisi boiled rice daily",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice%20grains%20%28IRRI%29.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/ponni-boiled-rice.webp"
  },
  {
   "id": "p2",
@@ -21,7 +21,7 @@ export const STARTER = [
   "rating": 4.8,
   "available": true,
   "keywords": "basmati biryani pulao long grain",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White%20rice.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/basmati-rice.webp"
  },
  {
   "id": "p3",
@@ -32,7 +32,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "idli dosa batter parboiled",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Idli.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/idli-rice.webp"
  },
  {
   "id": "p4",
@@ -43,7 +43,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "seeraga samba biryani aromatic",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White%20rice.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/seeraga-samba-rice.webp"
  },
  {
   "id": "p5",
@@ -54,7 +54,7 @@ export const STARTER = [
   "rating": 4.3,
   "available": false,
   "keywords": "brown rice fibre healthy",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brown%20rice.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/brown-rice.webp"
  },
  {
   "id": "p6",
@@ -65,7 +65,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "atta wheat flour chapati roti",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wheat%20flour.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/fortune-atta.png"
  },
  {
   "id": "p7",
@@ -76,7 +76,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "rice flour idiyappam puttu",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rice%20flour.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/naga-rice-flour.png"
  },
  {
   "id": "p8",
@@ -87,7 +87,7 @@ export const STARTER = [
   "rating": 4.2,
   "available": true,
   "keywords": "maida parotta cake bakery",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flour.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/anil-maida.png"
  },
  {
   "id": "p9",
@@ -98,7 +98,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "ragi millet porridge calcium",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ragi.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/naga-ragi-flour.png"
  },
  {
   "id": "p10",
@@ -109,7 +109,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "besan gram flour bajji pakoda",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chickpea.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/naga-gram-flour.png"
  },
  {
   "id": "p11",
@@ -120,7 +120,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "toor dal arhar sambar",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toor%20dal.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/toor-dal.png"
  },
  {
   "id": "p12",
@@ -131,7 +131,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "moong dal pongal khichdi",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moong%20dal.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/moong-dal.jpg"
  },
  {
   "id": "p13",
@@ -142,7 +142,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "chickpeas chana sundal",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chickpea.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/chickpeas-chana.jpg"
  },
  {
   "id": "p14",
@@ -153,7 +153,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "urad dal idli vada batter",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black%20gram.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/urad-dal.jpg"
  },
  {
   "id": "p15",
@@ -164,7 +164,7 @@ export const STARTER = [
   "rating": 4.3,
   "available": false,
   "keywords": "masoor red lentil dal protein",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toor%20dal.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/masoor-dal.jpg"
  },
  {
   "id": "p16",
@@ -175,7 +175,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "sunflower oil cooking refined",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sunflower%20oil.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/sunflower-oil.jpg"
  },
  {
   "id": "p17",
@@ -186,7 +186,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "groundnut peanut oil aroma",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Groundnut%20oil.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/groundnut-oil.jpg"
  },
  {
   "id": "p18",
@@ -197,7 +197,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "coconut oil hair cooking",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Coconut%20oil.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/coconut-oil.jpg"
  },
  {
   "id": "p19",
@@ -208,7 +208,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "gingelly sesame nalla ennai",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sesame%20oil.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/gingelly-sesame-oil.jpg"
  },
  {
   "id": "p20",
@@ -219,7 +219,7 @@ export const STARTER = [
   "rating": 4.8,
   "available": true,
   "keywords": "ghee nei pongal sweets",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ghee.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/pure-ghee.jpg"
  },
  {
   "id": "p21",
@@ -230,7 +230,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "turmeric manjal haldi",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Turmeric%20powder.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/turmeric-powder.jpg"
  },
  {
   "id": "p22",
@@ -241,7 +241,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "chilli powder milagai spicy",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red%20chilli%20powder.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/red-chilli-powder.jpg"
  },
  {
   "id": "p23",
@@ -252,7 +252,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "sambar powder masala",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sambar.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/sambar-powder.jpg"
  },
  {
   "id": "p24",
@@ -263,7 +263,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "garam masala biryani gravy",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Garam%20masala.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/garam-masala.jpg"
  },
  {
   "id": "p25",
@@ -274,7 +274,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": false,
   "keywords": "black pepper milagu rasam",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black%20pepper.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/black-pepper.jpg"
  },
  {
   "id": "p26",
@@ -285,7 +285,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "sugar sakkarai tea sweets",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sugar.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/white-sugar.jpg"
  },
  {
   "id": "p27",
@@ -296,7 +296,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "jaggery vellam pongal",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jaggery.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/jaggery-vellam.jpg"
  },
  {
   "id": "p28",
@@ -307,7 +307,7 @@ export const STARTER = [
   "rating": 4.3,
   "available": true,
   "keywords": "rock salt indhu uppu",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salt.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/rock-salt.jpg"
  },
  {
   "id": "p29",
@@ -318,7 +318,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "salt uppu iodised",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sea%20salt.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/iodised-salt.jpg"
  },
  {
   "id": "p30",
@@ -329,7 +329,7 @@ export const STARTER = [
   "rating": 4.2,
   "available": true,
   "keywords": "brown sugar baking coffee",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brown%20sugar.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/brown-sugar.jpg"
  },
  {
   "id": "p31",
@@ -340,7 +340,7 @@ export const STARTER = [
   "rating": 4.8,
   "available": true,
   "keywords": "murukku snack tea time",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Murukku.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/murukku.jpg"
  },
  {
   "id": "p32",
@@ -351,7 +351,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "banana chips vazhakkai",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Banana%20chips.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/banana-chips.jpg"
  },
  {
   "id": "p33",
@@ -362,7 +362,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "mixture snack spicy sev",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Namkeen.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/mixture.jpg"
  },
  {
   "id": "p34",
@@ -373,7 +373,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "biscuits butter tea",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Biscuits.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/butter-biscuits.jpg"
  },
  {
   "id": "p35",
@@ -384,7 +384,7 @@ export const STARTER = [
   "rating": 4.3,
   "available": true,
   "keywords": "potato chips crispy",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potato%20chips.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/potato-chips.jpg"
  },
  {
   "id": "p36",
@@ -395,7 +395,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "filter coffee powder decoction",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Coffee%20beans.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/filter-coffee-powder.jpg"
  },
  {
   "id": "p37",
@@ -406,7 +406,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "tea chai assam leaves",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tea.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/assam-tea-leaves.jpg"
  },
  {
   "id": "p38",
@@ -417,7 +417,7 @@ export const STARTER = [
   "rating": 4.3,
   "available": true,
   "keywords": "green tea healthy",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Green%20tea.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/green-tea.jpg"
  },
  {
   "id": "p39",
@@ -428,7 +428,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "health drink malt kids milk",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Horlicks.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/health-drink-mix.jpg"
  },
  {
   "id": "p40",
@@ -439,7 +439,7 @@ export const STARTER = [
   "rating": 4.2,
   "available": false,
   "keywords": "instant coffee quick",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Instant%20coffee.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/instant-coffee.jpg"
  },
  {
   "id": "p41",
@@ -450,7 +450,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "idli dosa batter ready",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Idli%20with%20sambar.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/idli-dosa-batter.jpg"
  },
  {
   "id": "p42",
@@ -461,7 +461,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "poha aval breakfast",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Poha.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/poha-aval.jpg"
  },
  {
   "id": "p43",
@@ -472,7 +472,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "oats porridge fibre",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oats.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/rolled-oats.jpg"
  },
  {
   "id": "p44",
@@ -483,7 +483,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "rava sooji upma kesari",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Upma.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/rava-sooji.jpg"
  },
  {
   "id": "p45",
@@ -494,7 +494,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "vermicelli semiya upma payasam",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vermicelli.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/vermicelli-semiya.jpg"
  },
  {
   "id": "p46",
@@ -505,7 +505,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "detergent powder washing clothes",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bleach.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/detergent-powder.jpg"
  },
  {
   "id": "p47",
@@ -516,7 +516,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "dishwash liquid gel utensils",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Washing%20dishes.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/dishwash-liquid.jpg"
  },
  {
   "id": "p48",
@@ -527,7 +527,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "floor cleaner disinfectant",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Floor%20cleaner.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/floor-cleaner.jpg"
  },
  {
   "id": "p49",
@@ -538,7 +538,7 @@ export const STARTER = [
   "rating": 4.3,
   "available": true,
   "keywords": "bath soap skin",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soap.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/bath-soap.jpg"
  },
  {
   "id": "p50",
@@ -549,7 +549,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": false,
   "keywords": "toilet cleaner germs",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bleach.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/toilet-cleaner.jpg"
  },
  {
   "id": "p51",
@@ -560,7 +560,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "shampoo hair wash",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soap.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/shampoo.jpg"
  },
  {
   "id": "p52",
@@ -571,7 +571,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "toothpaste teeth dental",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toothpaste.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/toothpaste.jpg"
  },
  {
   "id": "p53",
@@ -582,7 +582,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "hair oil growth herbs",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Coconut.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/hair-oil.jpg"
  },
  {
   "id": "p54",
@@ -593,7 +593,7 @@ export const STARTER = [
   "rating": 4.3,
   "available": true,
   "keywords": "body lotion moisturiser skin",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soap.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/body-lotion.jpg"
  },
  {
   "id": "p55",
@@ -604,7 +604,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "face wash skin glow",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soap.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/face-wash.jpg"
  },
  {
   "id": "p56",
@@ -615,7 +615,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "friction toy car kids",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toy%20car.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/friction-toy-car.jpg"
  },
  {
   "id": "p57",
@@ -626,7 +626,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "remote control rc car racing",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toy%20cars.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/remote-control-car.jpg"
  },
  {
   "id": "p58",
@@ -637,7 +637,7 @@ export const STARTER = [
   "rating": 4.8,
   "available": true,
   "keywords": "diecast model car collectible",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Model%20car.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/die-cast-model-car.jpg"
  },
  {
   "id": "p59",
@@ -648,7 +648,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "pull back mini cars set",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hot%20Wheels.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/pull-back-car-set.jpg"
  },
  {
   "id": "p60",
@@ -659,7 +659,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": false,
   "keywords": "toy truck kids vehicle",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toy%20cars.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/toy-truck.jpg"
  },
  {
   "id": "p61",
@@ -670,7 +670,7 @@ export const STARTER = [
   "rating": 4.8,
   "available": true,
   "keywords": "teddy bear plush gift",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Teddy%20bear.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/teddy-bear.jpg"
  },
  {
   "id": "p62",
@@ -681,7 +681,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "plush elephant soft toy",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Plushies.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/plush-elephant.jpg"
  },
  {
   "id": "p63",
@@ -692,7 +692,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "stuffed rabbit bunny plush",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Teddy%20bears.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/stuffed-rabbit.jpg"
  },
  {
   "id": "p64",
@@ -703,7 +703,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "panda soft toy plush",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Plushies.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/panda-soft-toy.jpg"
  },
  {
   "id": "p65",
@@ -714,7 +714,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "lion plush soft toy",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Teddy%20Bear.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/lion-plush-toy.jpg"
  },
  {
   "id": "p66",
@@ -725,7 +725,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "alphabet blocks learning kids",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Building%20blocks.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/alphabet-blocks.jpg"
  },
  {
   "id": "p67",
@@ -736,7 +736,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "abacus counting maths",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abacus.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/wooden-abacus.jpg"
  },
  {
   "id": "p68",
@@ -747,7 +747,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "jigsaw puzzle kids",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Puzzle.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/jigsaw-puzzle.jpg"
  },
  {
   "id": "p69",
@@ -758,7 +758,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "building blocks creativity",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lego.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/building-blocks-set.jpg"
  },
  {
   "id": "p70",
@@ -769,7 +769,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "drawing board magic kids",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Colored%20pencils.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/drawing-board.jpg"
  },
  {
   "id": "p71",
@@ -780,7 +780,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "notebook school ruled",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Notebook.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/school-notebook.jpg"
  },
  {
   "id": "p72",
@@ -791,7 +791,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "pencil box school set",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pencils.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/pencil-box-set.jpg"
  },
  {
   "id": "p73",
@@ -802,7 +802,7 @@ export const STARTER = [
   "rating": 4.7,
   "available": true,
   "keywords": "school bag backpack",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Backpack.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/school-bag.jpg"
  },
  {
   "id": "p74",
@@ -813,7 +813,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "crayons colours drawing",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Colored%20pencils.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/crayon-colour-set.jpg"
  },
  {
   "id": "p75",
@@ -824,7 +824,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": false,
   "keywords": "geometry box maths compass",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Compass%20%28drawing%20tool%29.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/geometry-box.jpg"
  },
  {
   "id": "p76",
@@ -835,7 +835,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "baby diapers absorbent",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Diaper.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/baby-diapers.jpg"
  },
  {
   "id": "p77",
@@ -846,7 +846,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "feeding bottle baby anti colic",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baby%20bottle.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/feeding-bottle.jpg"
  },
  {
   "id": "p78",
@@ -857,7 +857,7 @@ export const STARTER = [
   "rating": 4.6,
   "available": true,
   "keywords": "baby soap mild skin",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baby%20care.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/baby-soap.jpg"
  },
  {
   "id": "p79",
@@ -868,7 +868,7 @@ export const STARTER = [
   "rating": 4.5,
   "available": true,
   "keywords": "baby lotion moisturiser",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baby%20care.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/baby-lotion.jpg"
  },
  {
   "id": "p80",
@@ -879,7 +879,7 @@ export const STARTER = [
   "rating": 4.4,
   "available": true,
   "keywords": "baby wipes cleaning",
-  "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baby%20wipes.jpg?width=700"
+  "image": "https://dmsdigitalservices1-art.github.io/MuthuMaligai/images/baby-wipes.jpg"
  }
 ];
 export const CATS = {
