@@ -52,6 +52,7 @@ export default function App() {
   const [loginErr, setLoginErr] = useState('');
   const [toast, setToast] = useState('');
   const [saving, setSaving] = useState(false);
+  const [shopStatus, setShopStatus] = useState('open');
   const [q, setQ] = useState('');
   const [fcat, setFcat] = useState('');
   const [fsub, setFsub] = useState('');
@@ -76,7 +77,8 @@ export default function App() {
       const r = await fetch(API_URL);
       const d = await r.json();
       if (!d || !d.ok) throw new Error('bad response');
-      const sheet = normProducts(d.products || []);
+      const _st = (d.products || []).find((x) => x && x.id === '__shop_status__'); if (_st) setShopStatus(String(_st.name || 'open').toLowerCase());
+      const sheet = normProducts((d.products || []).filter((x) => x && x.id !== '__shop_status__'));
       const dead = new Set((d.deletedIds || []).map(String));
       setSheetProducts(sheet);
       setDeletedIds(dead);
@@ -138,7 +140,7 @@ export default function App() {
     persist(nextProducts);
     setSaving(true);
     showToast('Saving to Google Sheet…', 6000);
-    const payload = fullCatalogue ? nextProducts : nextProducts.filter((p) => nextSheetIds.has(p.id));
+    const payload = (fullCatalogue ? nextProducts : nextProducts.filter((p) => nextSheetIds.has(p.id))).concat([{ id: '__shop_status__', name: shopStatus, category: 'grocery', subcategory: '', description: '', rating: 0, available: true, keywords: '', image: '' }]);
     try {
       const d = await apiPost({
         action: 'saveAll',
@@ -147,7 +149,7 @@ export default function App() {
         deletedIds: [...nextDeleted],
       });
       if (d && d.ok) {
-        setSheetIds(new Set(payload.map((p) => p.id)));
+        setSheetIds(new Set(payload.filter((p) => p.id !== '__shop_status__').map((p) => p.id)));
         showToast(successMsg + ' Saved to Google Sheet ✓ — live website updated for all customers.', 4200);
       } else {
         showToast('⚠️ Saved on this device only — Google Sheet save failed: ' + ((d && d.error) || 'unknown error') + '. Customers will NOT see this change yet.', 7000);
@@ -159,6 +161,8 @@ export default function App() {
     }
   }
 
+  function changeStatus(v) { setShopStatus(v); setTimeout(() => { /* sync after state set via effect below */ }, 0); syncStatus(v); }
+  async function syncStatus(v) { setSaving(true); try { const payload = products.filter((p) => sheetIds.has(p.id)).concat([{ id: '__shop_status__', name: v, category: 'grocery', subcategory: '', description: '', rating: 0, available: true, keywords: '', image: '' }]); const d = await apiPost({ action: 'saveAll', password: pw, products: payload, deletedIds: [...deletedIds] }); showToast(d && d.ok ? 'Shop status: ' + v + ' ✓ Saved — customers see it now.' : '⚠️ Status save failed'); } catch (e) { showToast('⚠️ Could not reach Google Sheet'); } finally { setSaving(false); } }
   function applyChange(nextProducts, nextSheetIds, nextDeleted, msg, full = false) {
     setProducts(nextProducts);
     setSheetIds(nextSheetIds);
@@ -345,6 +349,10 @@ export default function App() {
               <button className="btn light" onClick={() => fileRef.current && fileRef.current.click()}>⬆ Import JSON</button>
               <input ref={fileRef} type="file" accept=".json,application/json" hidden
                 onChange={(e) => { importJSON(e.target.files[0]); e.target.value = ''; }} />
+              <span style={{ alignSelf: 'center', fontWeight: 700 }}>Shop status:</span>
+              <button className={'btn' + (shopStatus === 'open' ? ' gold' : ' light')} onClick={() => changeStatus('open')}>🟢 Open</button>
+              <button className={'btn' + (shopStatus === 'lunch' ? ' gold' : ' light')} onClick={() => changeStatus('lunch')}>🟡 Lunch Break</button>
+              <button className={'btn' + (shopStatus === 'closed' ? ' gold' : ' light')} onClick={() => changeStatus('closed')}>🔴 Closed</button>
               <button className="btn danger" onClick={resetCatalog}>↺ Reset to Starter Catalogue</button>
               <button className="btn" disabled={!remainingStarter.length || saving} onClick={addNextBatch}>
                 {remainingStarter.length

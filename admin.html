@@ -100,6 +100,7 @@ td .small{margin:2px 2px 2px 0}
 <button class="btn" onclick="exportJSON()">⬇ Export JSON</button>
 <label class="btn light" style="cursor:pointer">⬆ Import JSON<input type="file" accept=".json,application/json" hidden onchange="importJSON(this)"></label>
 <button class="btn danger" onclick="resetCatalog()">↺ Reset to Starter Catalogue</button>
+<span style="align-self:center;font-weight:700">Shop status:</span><button class="btn" id="stOpen" onclick="setShopStatus('open')">🟢 Open</button><button class="btn light" id="stLunch" onclick="setShopStatus('lunch')">🟡 Lunch Break</button><button class="btn light" id="stClosed" onclick="setShopStatus('closed')">🔴 Closed</button>
 <button class="btn" id="nextBatchBtn" style="display:none" onclick="addNextBatch()">Add next 20 products to Sheet</button>
 <span id="count" style="align-self:center;color:var(--mut);font-weight:600"></span>
 <button class="btn light" id="lockBtn" style="display:none" onclick="lockAdmin()">🔒 Lock Admin</button>
@@ -230,7 +231,9 @@ function resetCatalog(){
 fillSubs();
 /* --- Google Sheet backend: password gate + saveAll sync --- */
 let adminPw=sessionStorage.getItem("mm_admin_pw")||"";
-let sheetProducts=null;
+let sheetProducts=null;let shopStatus="open";
+function paintStatus(){[["stOpen","open"],["stLunch","lunch"],["stClosed","closed"]].forEach(([id,v])=>{const b=document.getElementById(id);if(b)b.className="btn"+(shopStatus===v?" gold":" light")})}
+function setShopStatus(v){shopStatus=v;paintStatus();syncToSheet("Shop status: "+v+" ✓")}
 /* Gradual seeding: only sheetIds products are written to the Sheet.
    Starter products not yet in the Sheet still show here and on the website. */
 let sheetIds=new Set();
@@ -281,10 +284,10 @@ async function syncToSheet(successMsg,fullCatalogue){
   persist();
   if(!API_URL){toast(successMsg);return}
   toast("Saving to Google Sheet…",4000);
-  const payload=fullCatalogue?products:products.filter(p=>sheetIds.has(p.id));
+  const payload=(fullCatalogue?products:products.filter(p=>sheetIds.has(p.id))).concat([{id:"__shop_status__",name:shopStatus,category:"grocery",subcategory:"",description:"",rating:0,available:true,keywords:"",image:""}]);
   try{
     const d=await apiPost({action:"saveAll",password:adminPw,products:payload,deletedIds:[...deletedIds]});
-    if(d&&d.ok){sheetIds=new Set(payload.map(p=>p.id));updateBatchBtn();
+    if(d&&d.ok){sheetIds=new Set(payload.filter(p=>p.id!=="__shop_status__").map(p=>p.id));updateBatchBtn();
       toast(successMsg+" Saved to Google Sheet ✓ — live website updated for all customers.");}
     else toast("⚠️ Saved on this device only — Google Sheet save failed: "+((d&&d.error)||"unknown error")+". Customers will NOT see this change yet.",6000);
   }catch(e){
@@ -294,7 +297,7 @@ async function syncToSheet(successMsg,fullCatalogue){
 function showAdmin(){
   $("#gate").innerHTML="";$("#adminMain").style.display="";
   const lb=$("#lockBtn");if(lb)lb.style.display=API_URL?"":"none";
-  renderTable();
+  renderTable();paintStatus();
 }
 function lockAdmin(){sessionStorage.removeItem("mm_admin_pw");location.reload()}
 function gateCard(inner){
@@ -355,7 +358,8 @@ async function initSheet(){
     const r=await fetch(API_URL);
     const d=await r.json();
     if(!d||!d.ok)throw new Error("bad response");
-    sheetProducts=normProducts(d.products||[]);
+    const _st=(d.products||[]).find(x=>x&&x.id==="__shop_status__"); if(_st)shopStatus=String(_st.name||"open").toLowerCase();
+    sheetProducts=normProducts((d.products||[]).filter(x=>x&&x.id!=="__shop_status__"));
     deletedIds=new Set(Array.isArray(d.deletedIds)?d.deletedIds.map(String):[]);
     if(!d.setupDone){showSetup();return}
     if(adminPw){

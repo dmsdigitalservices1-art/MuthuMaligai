@@ -226,7 +226,7 @@ img{height:auto}
 <button class="hbtn" onclick="go('list')">🛒 My List (என் பட்டியல்)<span class="n" id="listN">0</span></button>
 <button class="hbtn" id="userBtn" onclick="openAccount()">👤 Login (உள்நுழை)</button>
 </div></header>
-<div style="background:var(--gold,#F2C230);color:#003B0A;text-align:center;font-weight:800;padding:9px 14px;font-size:clamp(14px,2.6vw,18px);letter-spacing:.2px">🛒 Browse products here, buy at the shop! • இங்கே பாருங்கள், கடையில் வாங்குங்கள்!</div>
+<div style="background:var(--gold,#F2C230);color:#003B0A;text-align:center;font-weight:800;padding:9px 14px;font-size:clamp(14px,2.6vw,18px);letter-spacing:.2px">🛒 Browse products here, buy at the shop! • இங்கே பாருங்கள், கடையில் வாங்குங்கள்! <span id="shopStatus"></span></div>
 <nav class="strip"><div class="stripin" id="strip"></div></nav>
 <main class="wrap" id="app"></main>
 <footer><div class="footin">
@@ -353,7 +353,7 @@ function listing(){
  </div></div>`;
 }
 let pdQty=1;
-function openProduct(id){
+function openProduct(id){pdUnit="";
  const p=byId(id); if(!p)return; pdQty=1; view={name:"product",id};
  recent=[id,...recent.filter(x=>x!==id)].slice(0,10); save(K.recent,recent); render();
 }
@@ -368,17 +368,18 @@ function productPage(){
  <ul class="hl"><li>Category: ${catName(p.subcategory)}</li><li>Quality checked at Muthu Maligai</li><li>Add to My List and buy easily at the shop</li></ul>
  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
  <span class="qty"><button onclick="pdQty=Math.max(1,pdQty-1);productPage()">−</button><span>${pdQty}</span><button onclick="pdQty++;productPage()">+</button></span>
- <button class="bigadd" ${p.available?"":"disabled style='opacity:.5'"} onclick="addToList('${p.id}',pdQty)">🛒 ADD TO LIST (பட்டியலில் சேர்)</button>
+ <span style="display:flex;gap:6px;flex-wrap:wrap">${["250g","500g","1kg","5kg","1 Pack"].map(u=>`<button class="iconbtn" style="${pdUnit===u?"background:var(--green,#003B0A);color:#fff":""}" onclick="pdUnit=pdUnit==='${u}'?'':'${u}';productPage()">${u}</button>`).join("")}</span>
+ <button class="bigadd" ${p.available?"":"disabled style='opacity:.5'"} onclick="addToList('${p.id}',pdQty,pdUnit)">🛒 ADD TO LIST (பட்டியலில் சேர்)</button>
  <button class="wishbtn" onclick="toggleWish('${p.id}')">${wish.includes(p.id)?"♥ Wishlisted":"♡ Wishlist"}</button></div>
  <div class="visit">📍 <b>Muthu Maligai</b>, TMS Complex, Near SBI, Dindigul Road, Manapparai.<br>Show your My List at the shop and pick up everything quickly.</div>
  </div></div>
  ${section("Related Products",rel,p.subcategory)}`;
 }
-let pendingAdd=null;
-function addToList(id,qty){
- if(!user){pendingAdd={id,qty};openAccount(true);return}
- const it=list.find(i=>i.id===id);
- if(it)it.qty+=qty; else list.push({id,qty,bought:false});
+let pendingAdd=null;let pdUnit="";
+function addToList(id,qty,unit){
+ if(!user){pendingAdd={id,qty,unit:unit||""};openAccount(true);return}
+ const it=list.find(i=>i.id===id&&(i.unit||"")===(unit||""));
+ if(it)it.qty+=qty; else list.push({id,qty,bought:false,unit:unit||""});
  save(K.list,list); counts(); syncListSoon(); toast("Added to My List ✓");
 }
 function toggleWish(id){
@@ -392,25 +393,37 @@ function wishlistPage(){
  (items.length?`<div class="grid">${items.map(card).join("")}</div>`:`<div class="empty"><h2>Your wishlist is empty</h2><p>Tap the heart on any product to save it here.</p><br><button class="primary" onclick="go('home')">Browse Products</button></div>`);
 }
 function listPage(){
- const rows=list.map(i=>({...i,p:byId(i.id)})).filter(r=>r.p);
+ const rows=list.map(i=>({...i,p:byId(i.id)||(String(i.id).startsWith("custom-")?{name:i.name||"Custom item",image:"",subcategory:"",available:true}:null)})).filter(r=>r.p);
  const pending=rows.filter(r=>!r.bought), bought=rows.filter(r=>r.bought);
  const row=r=>`<div class="rowitem ${r.bought?"bought":""}"><img src="${esc(r.p.image)}" alt="">
- <div class="grow"><h3>${dname(r.p)}</h3><p>${catName(r.p.subcategory)} • ${r.p.available?"Available":"Out of Stock"}</p></div>
+ <div class="grow"><h3>${String(r.id).startsWith("custom-")?esc(r.p.name):dname(r.p)}${r.unit?" — "+esc(r.unit):""}</h3><p>${r.p.subcategory?catName(r.p.subcategory)+" • ":""}${r.p.available?"Available":"Out of Stock"}</p></div>
  <span class="qty"><button onclick="chgQty('${r.id}',-1)">−</button><span>${r.qty}</span><button onclick="chgQty('${r.id}',1)">+</button></span>
  <button class="iconbtn" onclick="tickBought('${r.id}')">${r.bought?"↩ Undo":"✓ Bought"}</button>
  <button class="iconbtn danger" onclick="removeItem('${r.id}')">Remove</button></div>`;
  $("#app").innerHTML=`<div class="crumbs"><b>My Shopping List</b> • ${rows.reduce((a,r)=>a+r.qty,0)} items — show this list at the shop</div>`+
- (rows.length?`<div class="actions"><button class="primary" style="background:#25D366;color:#06351a" onclick="sendToShop()">💬 Send List to Shop</button>
+ (rows.length?`<div class="actions"><button class="primary" style="background:#25D366;color:#06351a" onclick="sendToShop()">💬 Send List to Shop (கடைக்கு அனுப்பு)</button>
+ <button class="iconbtn" onclick="repeatLast()">↻ Repeat Previous List (முந்தைய பட்டியல்)</button>
  <button class="iconbtn danger" onclick="clearList()">Clear List</button></div>
  ${pending.map(row).join("")}${bought.length?`<h3 style="margin:18px 0 10px;color:var(--green)">Bought ✓</h3>${bought.map(row).join("")}`:""}`
- :`<div class="empty"><h2>Your list is empty</h2><p>Add products you want to remember, then buy them easily at Muthu Maligai.</p><br><button class="primary" onclick="go('home')">Browse Products</button></div>`);
+ :`<div class="empty"><h2>Your list is empty</h2><p>Add products you want to remember, then buy them easily at Muthu Maligai.</p><br><button class="primary" onclick="go('home')">Browse Products</button> <button class="iconbtn" onclick="repeatLast()">↻ Repeat Previous List (முந்தைய பட்டியல்)</button></div>`)
+ +`<div style="background:#fff;border-radius:14px;padding:16px;margin-top:18px;box-shadow:0 2px 8px rgba(0,59,10,.07)">
+ <h3 style="color:var(--green,#003B0A);margin-bottom:8px">Can't find an item? Type it here (பொருள் கிடைக்கவில்லையா? இங்கே எழுதுங்கள்)</h3>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="customItem" placeholder="e.g. Karuveppilai / கறிவேப்பிலை 1 bundle" style="flex:1;min-width:200px;padding:11px;border:1px solid #cfd8c9;border-radius:9px;font-size:15px">
+ <button class="primary" onclick="addCustom()">+ Add to List</button></div></div>`;
 }
 function chgQty(id,d){const i=list.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<1)list=list.filter(x=>x.id!==id);save(K.list,list);counts();syncListSoon();listPage()}
 function tickBought(id){const i=list.find(x=>x.id===id);if(i)i.bought=!i.bought;save(K.list,list);syncListSoon();listPage()}
 function removeItem(id){list=list.filter(x=>x.id!==id);save(K.list,list);counts();syncListSoon();listPage();toast("Removed from list")}
 function clearList(){if(confirm("Clear your whole shopping list?")){list=[];save(K.list,list);counts();syncListSoon();listPage()}}
+function addCustom(){const inp=document.getElementById("customItem");const v=(inp.value||"").trim();if(!v){toast("Type the item name first");return}
+ if(!user){openAccount(true);toast("Please login first");return}
+ list.push({id:"custom-"+Date.now(),qty:1,bought:false,name:v});save(K.list,list);counts();syncListSoon();listPage();toast("Added to My List ✓")}
+function repeatLast(){let last=[];try{last=JSON.parse(localStorage.getItem("mm_last_list")||"[]")}catch(e){}
+ if(!last.length){toast("No previous list saved yet");return}
+ for(const i of last){const cur=list.find(x=>x.id===i.id&&(x.unit||"")===(i.unit||""));if(cur)cur.qty=Math.max(cur.qty,i.qty);else list.push({...i,bought:false})}
+ save(K.list,list);counts();syncListSoon();listPage();toast("Previous list loaded ✓")}
 function shareLink(){const data=list.map(i=>encodeURIComponent(i.id)+":"+Math.min(99,Math.max(1,i.qty))).join(",");return location.origin+location.pathname+"#list="+data}
-function listText(){return "🛒 MUTHU MALIGAI — My Shopping List\nOne Stop Shop for All Your Daily Needs\n\n"+list.map(i=>{const p=byId(i.id);return p?`${i.bought?"✓":"•"} ${pname(p)} x ${i.qty}`:""}).filter(Boolean).join("\n")+"\n\n📍 Visit: TMS Complex, Near SBI, Dindigul Road, Manapparai."+"\n📲 Open this list in our app: "+shareLink()+"\nBrowse products here, buy at the shop!"}
+function listText(){return "🛒 MUTHU MALIGAI — My Shopping List\nOne Stop Shop for All Your Daily Needs\n\n"+list.map(i=>{const p=byId(i.id);const nm=p?pname(p):(i.name||"");return nm?`${i.bought?"✓":"•"} ${nm}${i.unit?" - "+i.unit:""} x ${i.qty}`:""}).filter(Boolean).join("\n")+"\n\n📍 Visit: TMS Complex, Near SBI, Dindigul Road, Manapparai."+"\n📲 Open this list in our app: "+shareLink()+"\nBrowse products here, buy at the shop!"}
 async function copyList(){try{await navigator.clipboard.writeText(listText());toast("List copied ✓")}catch(e){prompt("Copy your list:",listText())}}
 function showThankYou(){
   $("#ucard").innerHTML=`<div style="text-align:center">
@@ -423,7 +436,7 @@ function showThankYou(){
   <button class="uclose" onclick="closeAccount()">Close</button></div>`;
   $("#umodal").classList.add("on");
 }
-function sendToShop(){
+function sendToShop(){try{localStorage.setItem("mm_last_list",JSON.stringify(list))}catch(e){}
   const who=user?("\nName: "+user.name+"\nPhone: "+user.phone):"";
   const msg="Hello Muthu Maligai! Please keep these items ready for me.\n\n"+listText()+who;
   window.open("https://wa.me/918124605001?text="+encodeURIComponent(msg),"_blank");
@@ -506,7 +519,11 @@ async function syncFromSheet(){
     const r=await fetch(API_URL);
     const d=await r.json();
     if(d&&d.ok&&Array.isArray(d.products)){
-      const fresh=normProducts(d.products);
+      const st=(d.products||[]).find(x=>x&&x.id==="__shop_status__");
+      const badge=document.getElementById("shopStatus");
+      if(badge&&st){const v=String(st.name||"open").toLowerCase();
+        badge.textContent=v==="closed"?" • 🔴 Closed now (இப்போது மூடியுள்ளது)":v==="lunch"?" • 🟡 Lunch break (மதிய இடைவேளை)":" • 🟢 Open now (திறந்துள்ளது)";}
+      const fresh=normProducts((d.products||[]).filter(x=>x&&x.id!=="__shop_status__"));
       /* Even with an empty Products tab, tombstones must still apply, and
          the merged result replaces the cached catalogue (deleted items go). */
       products=mergeCatalogue(fresh,d.deletedIds);
@@ -525,12 +542,13 @@ syncFromSheet();
 /* --- Customer login (Name + Phone only, no PIN) + My List saved to Sheet --- */
 function renderUser(){const b=$("#userBtn");if(b)b.textContent=user?("👤 "+String(user.name).split(" ")[0]):"👤 Login"}
 function mergeList(serverList){
-  const map=new Map(list.map(i=>[i.id,{id:i.id,qty:i.qty,bought:!!i.bought}]));
+  const map=new Map(list.map(i=>[i.id+"|"+(i.unit||""),{id:i.id,qty:i.qty,bought:!!i.bought,unit:i.unit||"",name:i.name||""}]));
   for(const s of (serverList||[])){
     if(!s||!s.id)continue;
-    const cur=map.get(s.id);
-    if(cur){cur.qty=Math.max(cur.qty,Number(s.qty)||1);cur.bought=cur.bought||!!s.bought}
-    else map.set(s.id,{id:s.id,qty:Math.min(99,Math.max(1,Number(s.qty)||1)),bought:!!s.bought});
+    let unit="",nm=s.name||"";const mm=/\s\[([^\]]+)\]$/.exec(nm);if(mm&&!String(s.id).startsWith("custom-")){unit=mm[1];nm=nm.slice(0,mm.index)}
+    const cur=map.get(s.id+"|"+unit);
+    if(cur){cur.qty=Math.max(cur.qty,Number(s.qty)||1);cur.bought=cur.bought||!!s.bought;if(!cur.name)cur.name=nm}
+    else map.set(s.id+"|"+unit,{id:s.id,qty:Math.min(99,Math.max(1,Number(s.qty)||1)),bought:!!s.bought,unit,name:String(s.id).startsWith("custom-")?nm:""});
   }
   list=[...map.values()]; save(K.list,list); counts();
   if(view.name==="list")listPage();
@@ -545,7 +563,7 @@ function syncListSoon(){
   clearTimeout(syncTimer);
   syncTimer=setTimeout(async()=>{
     try{await apiPost({action:"saveList",name:user.name,phone:user.phone,
-      list:list.map(i=>({id:i.id,name:(byId(i.id)||{}).name||"",qty:i.qty,bought:!!i.bought}))})}catch(e){/* silent: list stays local */}
+      list:list.map(i=>({id:i.id,name:String(i.id).startsWith("custom-")?(i.name||""):(((byId(i.id)||{}).name||"")+(i.unit?" ["+i.unit+"]":"")),qty:i.qty,bought:!!i.bought}))})}catch(e){/* silent: list stays local */}
   },800);
 }
 function openAccount(forAdd){
@@ -584,7 +602,7 @@ async function submitLogin(){
     user={name:d.user.name,phone:d.user.phone}; save(K.user,user);
     mergeList(d.list);
     closeAccount(); counts();
-    if(pendingAdd){const pa=pendingAdd;pendingAdd=null;addToList(pa.id,pa.qty)}else syncListSoon();
+    if(pendingAdd){const pa=pendingAdd;pendingAdd=null;addToList(pa.id,pa.qty,pa.unit)}else syncListSoon();
     toast("Welcome, "+user.name.split(" ")[0]+"! Your list is saved ✓");
   }catch(e){
     fail(e.message||"Login failed. Please check your internet and try again.");
