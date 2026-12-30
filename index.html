@@ -414,6 +414,20 @@ function listPage(){
 }
 function chgQty(id,d){const i=list.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<1)list=list.filter(x=>x.id!==id);save(K.list,list);counts();syncListSoon();listPage()}
 function tickBought(id){const i=list.find(x=>x.id===id);if(i)i.bought=!i.bought;save(K.list,list);syncListSoon();listPage()}
+function showNewYear(){try{const now=new Date();const end=new Date("2027-01-03T00:00:00+05:30");if(now>end)return;
+ if(sessionStorage.getItem("mm_ny2027"))return;sessionStorage.setItem("mm_ny2027","1")}catch(e){}
+ const d=document.createElement("div");d.id="nyPop";d.style.cssText="position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 30%,#0a6b22,#003B0A 70%)";
+ d.innerHTML=`<div style="text-align:center;color:#fff;max-width:420px;width:100%;position:relative">
+ <button onclick="closeNewYear()" aria-label="Skip" style="position:absolute;top:-6px;right:0;border:0;background:rgba(255,255,255,.18);color:#fff;width:36px;height:36px;border-radius:50%;font-size:17px;font-weight:800;cursor:pointer">✕</button>
+ <div style="font-size:54px">🎆✨🎇</div>
+ <div style="color:#F2C230;font-weight:900;letter-spacing:3px;margin-top:10px">MUTHU MALIGAI</div>
+ <h1 style="font-size:42px;line-height:1.15;margin:10px 0;color:#fff">Happy<br>New Year <span style="color:#F2C230">2027</span></h1>
+ <p style="font-size:19px;line-height:1.7">இனிய புத்தாண்டு நல்வாழ்த்துகள்! 🎉<br>உங்கள் வீட்டில் மகிழ்ச்சியும்<br>செழிப்பும் நிறையட்டும்.</p>
+ <p style="opacity:.9;line-height:1.6">Thank you for shopping with us.<br>One Stop Shop for All Your Daily Needs</p>
+ <button class="primary" style="background:#F2C230;color:#003B0A;font-size:17px;padding:14px 30px;border-radius:12px;margin-top:14px" onclick="closeNewYear()">Start Shopping 🛒</button>
+ </div>`;
+ document.body.appendChild(d);setTimeout(closeNewYear,6000)}
+function closeNewYear(){const d=document.getElementById("nyPop");if(d)d.remove()}
 function showClearPopup(){closeClearPopup();const d=document.createElement("div");d.id="clearPop";d.style.cssText="position:fixed;inset:0;background:rgba(0,40,10,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:18px";
  d.innerHTML=`<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:26px 22px 22px;position:relative;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)">
  <button onclick="closeClearPopup()" aria-label="Skip" style="position:absolute;top:10px;right:12px;border:0;background:#eef3ea;width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:800;color:#003B0A;cursor:pointer">✕</button>
@@ -508,6 +522,7 @@ $("#q").addEventListener("input",e=>{
 $("#q").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch()});
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#sugg").style.display="none"});
 render();
+showNewYear();
 importSharedList();
 
 /* --- Google Sheet catalogue sync (customers: silent, no error UI) --- */
