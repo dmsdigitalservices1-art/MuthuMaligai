@@ -412,7 +412,7 @@ function listPage(){
  <button class="primary" onclick="addCustom()">+ Add to List</button></div></div>`;
 }
 function chgQty(id,d){const i=list.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<1)list=list.filter(x=>x.id!==id);save(K.list,list);counts();syncListSoon();listPage()}
-function tickBought(id){const i=list.find(x=>x.id===id);if(i)i.bought=!i.bought;save(K.list,list);syncListSoon();listPage();if(list.length&&list.every(x=>x.bought))showClearPopup()}
+function tickBought(id){const i=list.find(x=>x.id===id);if(i)i.bought=!i.bought;save(K.list,list);syncListSoon();listPage();if(i&&i.bought)showClearPopup()}
 function showClearPopup(){closeClearPopup();const d=document.createElement("div");d.id="clearPop";d.style.cssText="position:fixed;inset:0;background:rgba(0,40,10,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:18px";
  d.innerHTML=`<div style="background:#fff;border-radius:18px;max-width:380px;width:100%;padding:26px 22px 22px;position:relative;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)">
  <button onclick="closeClearPopup()" aria-label="Skip" style="position:absolute;top:10px;right:12px;border:0;background:#eef3ea;width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:800;color:#003B0A;cursor:pointer">✕</button>
