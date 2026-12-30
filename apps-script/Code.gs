@@ -10,6 +10,7 @@
  *        seeded into the Sheet, so they stay deleted for every customer
  *        without bulk-seeding the remaining starter products.
  * POST { action:"checkPassword", password }                -> { ok:true }
+ * POST { action:"stats", password }                        -> dashboard counts (no names/phones)
  * POST { action:"userLogin", name, phone }                 -> { ok:true, user:{name,phone}, list:[...] }
  * POST { action:"saveList", name, phone, list:[...] }      -> { ok:true, count }
  * Customer login is Name + Phone only, NO PIN/password, by owner choice;
@@ -235,6 +236,40 @@ function saveUserList_(body) {
   }
 }
 
+function stats_() {
+  var users = tab_(USERS_SHEET, USERS_HEADERS);
+  var memberPhones = {};
+  var uLast = users.getLastRow();
+  if (uLast > 1) {
+    var uRows = users.getRange(2, 1, uLast - 1, 1).getValues();
+    for (var i = 0; i < uRows.length; i++) {
+      var ph = normPhone_(uRows[i][0]);
+      if (ph) memberPhones[ph] = true;
+    }
+  }
+  var lists = tab_(LISTS_SHEET, LISTS_HEADERS);
+  var listPhones = {}, byProduct = {};
+  var listItems = 0, listQty = 0;
+  var lLast = lists.getLastRow();
+  if (lLast > 1) {
+    var lRows = lists.getRange(2, 1, lLast - 1, LISTS_HEADERS.length).getValues();
+    for (var j = 0; j < lRows.length; j++) {
+      if (!lRows[j][2]) continue;
+      var qty = Math.min(99, Math.max(1, Number(lRows[j][4]) || 1));
+      listItems++; listQty += qty;
+      var lp = normPhone_(lRows[j][0]);
+      if (lp) listPhones[lp] = true;
+      var nm = String(lRows[j][3] || lRows[j][2]).replace(/\s*\[[^\]]*\]\s*$/, '');
+      byProduct[nm] = (byProduct[nm] || 0) + qty;
+    }
+  }
+  var top = Object.keys(byProduct).map(function (k) { return { name: k, count: byProduct[k] }; })
+    .sort(function (a, b) { return b.count - a.count; }).slice(0, 5);
+  return json_({ ok: true, members: Object.keys(memberPhones).length,
+    listItems: listItems, listQty: listQty,
+    listMembers: Object.keys(listPhones).length, topProducts: top });
+}
+
 function doPost(e) {
   var body = {};
   try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) {}
@@ -263,6 +298,7 @@ function doPost(e) {
   }
 
   if (body.action === 'checkPassword') return json_({ ok: true });
+  if (body.action === 'stats') return stats_();
   if (body.action === 'saveAll') {
     if (!Array.isArray(body.products)) return json_({ ok: false, error: 'products array required.' });
     var lock = LockService.getScriptLock();

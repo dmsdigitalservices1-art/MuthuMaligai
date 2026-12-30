@@ -58,6 +58,7 @@ export default function App() {
   const [fsub, setFsub] = useState('');
   const [fstock, setFstock] = useState('');
   const [form, setForm] = useState(null); // null | product draft
+  const [dashStats, setDashStats] = useState(null);
   const toastTimer = useRef(null);
   const fileRef = useRef(null);
 
@@ -105,6 +106,16 @@ export default function App() {
   }
 
   useEffect(() => { init(); }, []);
+
+  async function fetchStats(password) {
+    try {
+      const d = await apiPost({ action: 'stats', password: password || pw });
+      if (d && d.ok) setDashStats(d);
+    } catch (e) { /* old backend: keep — */ }
+  }
+
+  useEffect(() => { if (phase === 'ready') fetchStats(); }, [phase]);
+
 
   async function doLogin(e) {
     e.preventDefault();
@@ -318,11 +329,18 @@ export default function App() {
             </div>
 
             <div className="stats">
-              <div className="stat"><b>{products.length}</b><span>Total products</span></div>
-              <div className="stat"><b>{availCount}</b><span>Available</span></div>
-              <div className="stat"><b>{products.length - availCount}</b><span>Out of stock</span></div>
-              <div className="stat"><b>{sheetIds.size}</b><span>In Google Sheet</span></div>
-              <div className="stat"><b>{remainingStarter.length}</b><span>Remaining to seed</span></div>
+              <div className="stat"><b>{dashStats ? dashStats.members : '—'}</b><span>👥 Members Logged In</span>{dashStats && <small style={{display:'block',color:'var(--mut)'}}>{dashStats.listMembers} added to My List</small>}</div>
+              <div className="stat"><b>{products.length}</b><span>📦 Total Products</span></div>
+              <div className="stat"><b>{availCount}</b><span>✅ Available</span></div>
+              <div className="stat"><b>{products.length - availCount}</b><span>🔴 Out of Stock</span></div>
+              <div className="stat"><b>{dashStats ? dashStats.listItems : '—'}</b><span>🛒 Products Added in My List</span>{dashStats && <small style={{display:'block',color:'var(--mut)'}}>total quantity {dashStats.listQty}</small>}</div>
+              <div className="stat"><b>{sheetIds.size}</b><span>In Google Sheet</span><small style={{display:'block',color:'var(--mut)'}}>{remainingStarter.length} remaining to seed</small></div>
+            </div>
+            <div className="note" style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center'}}>
+              <span><b>🏆 Top in My List:</b> {dashStats && dashStats.topProducts && dashStats.topProducts.length
+                ? dashStats.topProducts.map((x, i) => `${i + 1}. ${x.name} × ${x.count}`).join('  •  ')
+                : '—'}</span>
+              <button className="btn light small" style={{marginLeft:'auto'}} onClick={() => fetchStats()}>↻ Refresh counts</button>
             </div>
 
             <div className="bar">

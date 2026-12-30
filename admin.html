@@ -13,6 +13,11 @@ header img{height:64px;border-radius:10px;background:#fff}
 header h1{font-family:Fraunces,serif;font-size:28px}header p{color:#cfe6cf;font-size:14px}
 header a{margin-left:auto;background:var(--gold);color:#231a00;font-weight:800;padding:11px 18px;border-radius:9px;text-decoration:none}
 .wrap{max-width:1180px;margin:auto;padding:18px 14px 70px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.dcard{background:#fff;border-radius:14px;padding:16px 14px;box-shadow:0 2px 10px rgba(0,59,10,.07);border-top:4px solid var(--gold)}
+.dcard b{display:block;font-size:30px;color:var(--green);font-family:Fraunces,serif;line-height:1.1}
+.dcard span{font-size:13px;font-weight:700;color:var(--mut)}
+.dcard small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
 .note{background:#fff8dd;border:1px solid #ecd27a;border-radius:12px;padding:14px 16px;line-height:1.55;margin-bottom:16px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .bar input,.bar select{padding:11px;border:1px solid var(--line);border-radius:9px;font-family:inherit;background:#fff}
@@ -90,6 +95,14 @@ td .small{margin:2px 2px 2px 0}
 <div class="note" id="note">ℹ️ <b>Please note:</b> on this static GitHub website, product changes save on <b>this device/browser</b> and show in the shop on this device immediately. To move or back up the catalogue, use <b>Export JSON</b> here and Import it on another device, or commit the exported file to GitHub.</div>
 <div id="gate"></div>
 <div id="adminMain">
+<div class="dash" id="dash">
+<div class="dcard"><b id="dMembers">—</b><span>👥 Members Logged In</span><small id="dMembersSub">customers who logged in</small></div>
+<div class="dcard"><b id="dTotal">—</b><span>📦 Total Products</span></div>
+<div class="dcard"><b id="dAvail">—</b><span>✅ Available</span></div>
+<div class="dcard"><b id="dOut">—</b><span>🔴 Out of Stock</span></div>
+<div class="dcard"><b id="dList">—</b><span>🛒 Products Added in My List</span><small id="dListSub">items in customer lists</small></div>
+<div class="dcard"><b style="font-size:18px;padding-top:6px">🏆 Top in My List</b><small id="dTop" style="font-size:13px;line-height:1.6">—</small><button class="btn light small" style="margin-top:8px" onclick="fetchStats()">↻ Refresh counts</button></div>
+</div>
 <div class="bar">
 <input id="q" placeholder="Search products…" oninput="renderTable()">
 <select id="fcat" onchange="renderTable()"><option value="">All categories</option><option value="grocery">Grocery</option><option value="kids">Kids</option></select>
@@ -153,7 +166,7 @@ function fillSubs(){
  $("#fsubcategory").innerHTML=Object.entries(CATS).filter(([,c])=>c.category===cat).map(([s,c])=>`<option value="${s}">${c.label}</option>`).join("");
 }
 function renderTable(){
- updateBatchBtn();
+ updateBatchBtn();if(typeof updateDash==="function")updateDash();
  const q=$("#q").value.trim().toLowerCase(), fc=$("#fcat").value, fs=$("#fsub").value;
  const rows=products.filter(p=>(!fc||p.category===fc)&&(!fs||p.subcategory===fs)&&(!q||(p.name+" "+p.keywords).toLowerCase().includes(q)));
  $("#count").textContent=`${rows.length} of ${products.length} products`;
@@ -294,10 +307,32 @@ async function syncToSheet(successMsg,fullCatalogue){
     toast("⚠️ Saved on this device only — could not reach the Google Sheet. Customers will NOT see this change yet. Check internet and make any small edit to retry.",6000);
   }
 }
+let dashStats=null;
+function updateDash(){
+  const real=products.filter(p=>p.id!=="__shop_status__");
+  const av=real.filter(p=>p.available).length;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set("dTotal",real.length);set("dAvail",av);set("dOut",real.length-av);
+  if(dashStats){
+    set("dMembers",dashStats.members);
+    set("dMembersSub",dashStats.listMembers+" member(s) added to My List");
+    set("dList",dashStats.listItems);
+    set("dListSub","total quantity "+dashStats.listQty);
+    const t=document.getElementById("dTop");
+    if(t)t.innerHTML=(dashStats.topProducts&&dashStats.topProducts.length)
+      ?dashStats.topProducts.map((x,i)=>(i+1)+". "+esc(x.name)+" × "+x.count).join("<br>"):"No list items yet";
+  }
+}
+async function fetchStats(){
+  if(!API_URL||!adminPw)return;
+  try{const d=await apiPost({action:"stats",password:adminPw});
+    if(d&&d.ok){dashStats=d;updateDash();}
+  }catch(e){/* old backend: keep — */}
+}
 function showAdmin(){
   $("#gate").innerHTML="";$("#adminMain").style.display="";
   const lb=$("#lockBtn");if(lb)lb.style.display=API_URL?"":"none";
-  renderTable();paintStatus();
+  renderTable();paintStatus();fetchStats();
 }
 function lockAdmin(){sessionStorage.removeItem("mm_admin_pw");location.reload()}
 function gateCard(inner){
