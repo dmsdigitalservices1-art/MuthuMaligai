@@ -420,8 +420,7 @@ function showClearPopup(){closeClearPopup();const d=document.createElement("div"
  <div style="font-size:44px">🛒✅</div>
  <h2 style="color:#003B0A;margin:8px 0">Please clear the list after buying the products</h2>
  <p style="line-height:1.7;color:#33473a">பொருட்களை வாங்கிய பிறகு, தயவுசெய்து பட்டியலை அழித்து விடுங்கள்.</p>
- <button class="primary" style="width:100%;margin-top:12px" onclick="clearListFromPopup()">Clear List (பட்டியலை அழி)</button>
- <button class="iconbtn" style="width:100%;margin-top:8px" onclick="closeClearPopup()">Skip (தவிர்)</button></div>`;
+ <button class="primary" style="width:100%;margin-top:14px" onclick="closeClearPopup()">Skip (தவிர்)</button></div>`;
  document.body.appendChild(d)}
 function closeClearPopup(){const d=document.getElementById("clearPop");if(d)d.remove()}
 function clearListFromPopup(){list=[];save(K.list,list);counts();syncListSoon();closeClearPopup();listPage();toast("List cleared ✓ (பட்டியல் அழிக்கப்பட்டது)")}
