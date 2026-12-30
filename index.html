@@ -408,13 +408,20 @@ function listPage(){
  :`<div class="empty"><h2>Your list is empty</h2><p>Add products you want to remember, then buy them easily at Muthu Maligai.</p><br><button class="primary" onclick="go('home')">Browse Products</button> <button class="iconbtn" onclick="repeatLast()">↻ Repeat Previous List (முந்தைய பட்டியல்)</button></div>`)
  +`<div style="background:#fff;border-radius:14px;padding:16px;margin-top:18px;box-shadow:0 2px 8px rgba(0,59,10,.07)">
  <h3 style="color:var(--green,#003B0A);margin-bottom:8px">Can't find an item? Type it here (பொருள் கிடைக்கவில்லையா? இங்கே எழுதுங்கள்)</h3>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="customItem" placeholder="e.g. Karuveppilai / கறிவேப்பிலை 1 bundle" style="flex:1;min-width:200px;padding:11px;border:1px solid #cfd8c9;border-radius:9px;font-size:15px">
+ <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative"><input id="customItem" oninput="listSearch(this.value)" autocomplete="off" placeholder="Search here / இங்கே தேடுங்கள் — e.g. Sakthi Chicken Masala" style="flex:1;min-width:200px;padding:11px;border:1px solid #cfd8c9;border-radius:9px;font-size:15px"><div id="listSugg" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #dfe7da;border-radius:12px;box-shadow:0 12px 30px rgba(0,59,10,.18);z-index:60;overflow:hidden;max-height:340px;overflow-y:auto"></div>
  <button class="primary" onclick="addCustom()">+ Add to List</button></div></div>`;
 }
 function chgQty(id,d){const i=list.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<1)list=list.filter(x=>x.id!==id);save(K.list,list);counts();syncListSoon();listPage()}
 function tickBought(id){const i=list.find(x=>x.id===id);if(i)i.bought=!i.bought;save(K.list,list);syncListSoon();listPage()}
 function removeItem(id){list=list.filter(x=>x.id!==id);save(K.list,list);counts();syncListSoon();listPage();toast("Removed from list")}
 function clearList(){if(confirm("Clear your whole shopping list?")){list=[];save(K.list,list);counts();syncListSoon();listPage()}}
+function listSearch(v){const box=document.getElementById("listSugg");if(!box)return;const q=(v||"").trim().toLowerCase();
+ if(q.length<2){box.style.display="none";box.innerHTML="";return}
+ const hits=products.filter(p=>(p.name+" "+(TA[p.name]||"")+" "+(p.keywords||"")).toLowerCase().includes(q)).slice(0,8);
+ box.innerHTML=hits.length?hits.map(p=>`<div onclick="pickListProduct('${p.id}')" style="display:flex;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;border-bottom:1px solid #eef3ea"><img src="${esc(p.image)}" alt="" style="width:44px;height:44px;object-fit:contain;border-radius:8px;background:#fff"><div style="flex:1;min-width:0"><div style="font-weight:700;color:#12351a">${dname(p)}</div><div style="font-size:12px;color:#5b6b5e">${catName(p.subcategory)} • ${p.available?"Available (கிடைக்கும்)":"Out of Stock (ஸ்டாக் இல்லை)"}</div></div><span style="background:#003B0A;color:#fff;font-weight:800;font-size:12px;padding:7px 10px;border-radius:8px">+ ADD</span></div>`).join("")
+ :`<div style="padding:12px;color:#5b6b5e">No product found — press <b>+ Add to List</b> to add it as your own item (பொருள் கிடைக்கவில்லை)</div>`;
+ box.style.display="block"}
+function pickListProduct(id){const inp=document.getElementById("customItem");if(inp)inp.value="";const box=document.getElementById("listSugg");if(box){box.style.display="none";box.innerHTML=""}addToList(id,1);if(user)listPage()}
 function addCustom(){const inp=document.getElementById("customItem");const v=(inp.value||"").trim();if(!v){toast("Type the item name first");return}
  if(!user){openAccount(true);toast("Please login first");return}
  list.push({id:"custom-"+Date.now(),qty:1,bought:false,name:v});save(K.list,list);counts();syncListSoon();listPage();toast("Added to My List ✓")}
