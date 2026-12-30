@@ -662,7 +662,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 }
 var deferredInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e});
-window.addEventListener('appinstalled',function(){deferredInstall=null;var b=document.getElementById('installBtn');if(b)b.style.display='none';if(typeof toast==='function')toast('Muthu Maligai app installed ✓')});
+window.addEventListener('appinstalled',function(){deferredInstall=null;var b=document.getElementById('installBtn');if(b)b.style.display='none';if(typeof toast==='function')toast('Muthu Maligai app installed ✓');closeInstallPop();setTimeout(function(){if(typeof openAccount==='function'&&!localStorage.getItem('mm_user'))openAccount()},600)});
 function isStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
 async function installApp(){
   if(isStandalone()){toast('You are already using the Muthu Maligai app ✓');return}
@@ -679,6 +679,19 @@ async function installApp(){
   }
 }
 if(isStandalone()){var ib=document.getElementById('installBtn');if(ib)ib.style.display='none'}
+function showInstallPop(){if(isStandalone())return;if(/[?&]install=1/.test(location.search))return;
+ try{if(sessionStorage.getItem("mm_install_pop"))return;sessionStorage.setItem("mm_install_pop","1")}catch(e){}
+ const d=document.createElement("div");d.id="installPop";d.style.cssText="position:fixed;inset:0;z-index:290;background:rgba(0,40,10,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px";
+ d.innerHTML=`<div style="background:#fff;border-radius:20px;max-width:420px;width:100%;padding:24px 20px 20px;position:relative;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)">
+ <button onclick="closeInstallPop()" aria-label="Skip" style="position:absolute;top:10px;right:12px;border:0;background:#eef3ea;width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:800;color:#003B0A;cursor:pointer">✕</button>
+ <img src="icon-192.png" alt="Muthu Maligai" style="width:76px;height:76px;border-radius:18px;border:3px solid #F2C230">
+ <h2 style="color:#003B0A;margin:12px 0 6px">Install Muthu Maligai App</h2>
+ <p style="line-height:1.65;color:#33473a;margin:0">App install panna easy-a login panni,<br>products paathu list ready pannalam.<br><b>ஆப் நிறுவி, எளிதாக உள்நுழையுங்கள்.</b></p>
+ <button class="primary" style="width:100%;margin-top:16px;font-size:17px;padding:14px" onclick="installApp()">📲 Install App (ஆப் நிறுவு)</button>
+ <button class="iconbtn" style="width:100%;margin-top:8px" onclick="closeInstallPop()">Skip (தவிர்)</button></div>`;
+ document.body.appendChild(d)}
+function closeInstallPop(){const d=document.getElementById("installPop");if(d)d.remove()}
+window.addEventListener('load',function(){setTimeout(showInstallPop,900)});
 /* QR scan (?install=1): full welcome page with install */
 if(/[?&]install=1/.test(location.search)&&!isStandalone()){
   var w=document.createElement('div');
