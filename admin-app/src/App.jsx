@@ -27,7 +27,6 @@ function mergeCatalogue(sheetArr, deletedIds) {
   const m = new Map(STARTER.map((p) => [p.id, clone(p)]));
   const extra = [];
   for (const sp of sheetArr || []) {
-    if (sp.category === "kids" || ["car-toys","soft-toys","educational","school","baby-care"].includes(sp.subcategory)) continue;
     if (m.has(sp.id)) { const st = m.get(sp.id); m.set(sp.id, sp.image && sp.image.includes("wikimedia.org") ? { ...sp, image: st.image } : sp); }
     else extra.push(sp);
   }
@@ -349,6 +348,7 @@ export default function App() {
               <select value={fcat} onChange={(e) => { setFcat(e.target.value); setFsub(''); }}>
                 <option value="">All categories</option>
                 <option value="grocery">Grocery</option>
+                <option value="kids">Kids</option>
               </select>
               <select value={fsub} onChange={(e) => setFsub(e.target.value)}>
                 <option value="">All subcategories</option>
@@ -429,6 +429,7 @@ export default function App() {
                     setForm({ ...form, category: cat, subcategory: first ? first[0] : '' });
                   }}>
                     <option value="grocery">Grocery</option>
+                    <option value="kids">Kids</option>
                   </select></div>
                 <div className="f"><label>Subcategory *</label>
                   <select value={form.subcategory} onChange={(e) => setForm({ ...form, subcategory: e.target.value })}>
